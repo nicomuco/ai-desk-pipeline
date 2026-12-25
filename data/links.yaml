@@ -131,3 +131,47 @@ links:
     price_note: 무료 플랜 제공 / 오퍼레이션 수 기반 유료 플랜은 공식 페이지 기준
     commission_note: ""
     last_checked_at: 2026-12-25
+  - id: logitech-mx-master-3s
+    name: Logitech MX Master 3S
+    category: hardware
+    provider: coupang
+    status: active
+    affiliate_url: https://link.coupang.com/a/jLVKvqr0OO
+    official_url: https://www.logitech.com/
+    disclosure_type: coupang
+    price_note: 국내외 유통가·행사별 가격 변동 가능
+    commission_note: 쿠팡 파트너스
+    last_checked_at: 2026-12-25
+  - id: logitech-lift
+    name: Logitech Lift
+    category: hardware
+    provider: coupang
+    status: active
+    affiliate_url: https://link.coupang.com/a/jLVKNpjMzs
+    official_url: https://www.logitech.com/
+    disclosure_type: coupang
+    price_note: 일반형/Mac용 옵션별 가격 변동 가능
+    commission_note: 쿠팡 파트너스
+    last_checked_at: 2026-12-25
+  - id: anker-usbc-hub
+    name: Anker Nano USB-C 8-in-1 허브
+    category: hardware
+    provider: coupang
+    status: active
+    affiliate_url: https://link.coupang.com/a/jLVK49GN6i
+    official_url: https://www.anker.com/
+    disclosure_type: coupang
+    price_note: 할인 행사·모델 옵션별 가격 변동 가능
+    commission_note: 쿠팡 파트너스
+    last_checked_at: 2026-12-25
+  - id: codeway-usbc-hub
+    name: 코드웨이 USB-C 12-in-1 멀티허브
+    category: hardware
+    provider: coupang
+    status: active
+    affiliate_url: https://link.coupang.com/a/jLVLl7pg7g
+    official_url: https://www.coupang.com/
+    disclosure_type: coupang
+    price_note: 할인 행사·모델 옵션별 가격 변동 가능
+    commission_note: 쿠팡 파트너스
+    last_checked_at: 2026-12-25

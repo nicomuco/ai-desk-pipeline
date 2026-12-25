@@ -96,3 +96,40 @@ topics:
     priority: 1
     slug: github-pages-vs-cloudflare-pages
     created_at: 2026-12-25T22:36:00+09:00
+  - id: topic-20261225-006
+    status: approved
+    title: "업무용 무선 마우스 비교: Logitech MX Master 3S vs Lift 버티컬"
+    category: desk-gear
+    keywords:
+      - 무선 마우스
+      - 버티컬 마우스
+      - MX Master 3S
+      - Logitech Lift
+    summary: 가로 휠·다중 기기 전환에 강한 플래그십 MX Master 3S와 손목 각도를 줄이는 버티컬형 Logitech Lift의 그립·용도 차이를 정리합니다.
+    source_urls:
+      - https://www.logitech.com/
+    link_ids:
+      - logitech-mx-master-3s
+      - logitech-lift
+    priority: 1
+    slug: logitech-mx-master-3s-vs-lift
+    created_at: 2026-12-25T22:52:00+09:00
+  - id: topic-20261225-007
+    status: approved
+    title: "노트북용 USB-C 멀티허브 비교: Anker 8-in-1 vs 코드웨이 12-in-1"
+    category: desk-gear
+    keywords:
+      - USB-C 허브
+      - 멀티허브
+      - 노트북 액세서리
+      - Anker
+    summary: 휴대성과 듀얼 디스플레이 출력 균형의 Anker Nano 8-in-1과 포트 확장 수가 많은 코드웨이 12-in-1 멀티허브를 비교합니다.
+    source_urls:
+      - https://www.anker.com/
+      - https://www.coupang.com/
+    link_ids:
+      - anker-usbc-hub
+      - codeway-usbc-hub
+    priority: 1
+    slug: anker-8in1-vs-codeway-12in1-hub
+    created_at: 2026-12-25T22:52:00+09:00

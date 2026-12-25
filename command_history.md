@@ -47,3 +47,8 @@
 - **Command**: `npm run pipe -- share --all; npm run pipe -- check --target all; npm run build`
 - **Status**: Success
 - **Output/Note**: `keychron-q1`(`https://link.coupang.com/a/jLVstNfY7g`), `logitech-mx-keys`(`https://link.coupang.com/a/jLVzBllmHA`) `status: active` 전환. `keychron-q1-vs-mx-keys-s` 포스트 상단 제휴 고지 배너·쿠팡 공식 문구·`rel="sponsored noopener noreferrer"`·하단 제휴 카드·`dist-social/` `#광고` 표기 자동 반영 완료.
+
+### [2026-12-25 22:52:20] 쿠팡 장비 비교 글 2편(마우스 · USB-C 허브) 및 실링크 4건 추가
+- **Command**: `ego-browser (ai-desk-coupang-gear-2); npm run pipe -- links add ...; npm run pipe -- draft ...; npm run pipe -- approve ...; npm run build`
+- **Status**: Success
+- **Output/Note**: `logitech-mx-master-3s-vs-lift`, `anker-8in1-vs-codeway-12in1-hub` 승인 완료 (광고표기=true, 쿠팡 공식 문구 자동 반영). 정적 빌드 총 13페이지, `check --target all` 통과.
