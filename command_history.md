@@ -92,3 +92,18 @@
 - **Command**: `npm run pipe -- post-telegram --status; npm run pipe -- post-telegram --dry-run; npx tsc --noEmit; npm test; git push origin main`
 - **Status**: Success
 - **Output/Note**: `cli/commands/post-telegram.ts`, `data/social-posted.yaml`, `.github/workflows/social-telegram.yml`(매일 09:00 KST, Secrets 미등록 시 안전 스킵, `[skip ci]` 자동 기록 커밋), `tests/social-telegram.test.ts` 추가. 타입 오류 0건, 테스트 34/34 통과.
+
+### [2026-12-26 00:33:30] 텔레그램 공개 채널 · 봇 연동 및 첫 자동 게시 성공
+- **Command**: GitHub Actions `Auto Post to Telegram #1` (`actions/runs/51807686537`) + `git pull origin main`
+- **Status**: Success
+- **Output/Note**: 공개 채널 `AI 데스크랩`(`https://t.me/aidesklab_kr`), 봇 `@aidesklab_kr_bot`, GitHub Secrets(`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) 등록 후 첫 자동 게시 성공 (`anker-8in1-vs-codeway-12in1-hub`, `message_id: 5`, 자동 커밋 `c9167f6`).
+
+### [2026-12-26 00:36:00] 텔레그램 Bot Token 재발급 및 GitHub Secret 교체 완료
+- **Command**: 사용자 직접 수행 (`BotFather` `/revoke` → GitHub Actions Secret `TELEGRAM_BOT_TOKEN` Update)
+- **Status**: Success
+- **Output/Note**: 기존 노출 토큰 무효화(`Your token was replaced with a new one.`) 및 새 토큰 교체 완료. *(Secrets 변경 이력은 Git 커밋에 남지 않으며 GitHub Settings의 `Updated` 시각에만 표시됨.)*
+
+### [2026-12-26 00:42:09] 쿠팡 파트너스 텔레그램 채널 URL 등록
+- **Command**: ego-browser (`coupang-channel-register`)
+- **Status**: Success
+- **Output/Note**: 본인인증 완료 후 내 정보 관리 웹사이트 목록에 `https://t.me/aidesklab_kr` 추가 (`https://nicomuco.github.io/ai-desk-pipeline/` + `https://t.me/aidesklab_kr` 2건 확인) 및 `저장` 클릭, 작업 공간 종료. *(저장 후 확인 모달 텍스트가 비어 반환되어 추후 재접속 시 반영 여부 1회 확인 권장.)*
