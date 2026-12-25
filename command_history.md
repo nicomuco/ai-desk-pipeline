@@ -77,3 +77,13 @@
 - **Command**: `npm run pipe -- approve --slug make-automation-starter-guide; npm run pipe -- approve --slug remote-desk-setup-checklist; npm run pipe -- check --target all; npm run build; npm test; git push origin main`
 - **Status**: Success
 - **Output/Note**: `make-automation-starter-guide`(Make 제휴 링크 포함, 광고표기=true), `remote-desk-setup-checklist`(쿠팡 실링크 6건 조합, 광고표기=true) 승인 및 `dist-social/` 요약본 생성. 정적 빌드 15페이지, 품질 검사 통과, 테스트 31/31 통과. (`.gitconfig` 빈 `credential.helper` 정리 후 터미널 Push 정상화 완료.)
+
+### [2026-12-25 23:54:55] Wise USD 수취 계좌 발급 완료
+- **Command**: ego-browser (`make-affiliate-signup`)
+- **Status**: Success
+- **Output/Note**: `j12col@gmail.com` Wise 계정 프로필·이메일 검색 허용·세무 거주지 확인 완료 및 `USD account details` (ACH/Wire Routing · Account · Swift `TRWIUS35XXX`, 민감번호 미기록) 발급 완료. 브라우저 작업 공간 정상 종료.
+
+### [2026-12-25 23:57:30] dist-social 4채널 확장 및 배포 인덱스 생성
+- **Command**: `npm run pipe -- share --all; npx tsc --noEmit; npm run pipe -- check --target all; npm test; git push origin main`
+- **Status**: Success
+- **Output/Note**: `cli/commands/share.ts`를 텔레그램·X/스레드·스레드/인스타 캡션·네이버 블로그/카페/브런치 4채널 + 마크다운 평문 정리 + 해시태그 + 전 채널 쿠팡 공식 문구 + `dist-social/INDEX.md`(수익형 2:정보형 1 교차 배포표) 자동 생성으로 확장. 9편 재생성, 타입 오류 0건, 테스트 31/31 통과.

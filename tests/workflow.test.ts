@@ -257,6 +257,15 @@ test("approve rejects invalid draft, approves valid draft, and share toggles ad 
     assert.ok(activeSocial.includes("제휴 링크 포함"));
     assert.equal(activeSocial.includes("{{link:"), false);
     assert.ok(activeSocial.includes("Notion"));
+    assert.ok(activeSocial.includes("## 스레드 · 인스타 캡션용"));
+    assert.ok(activeSocial.includes("## 네이버 블로그 · 카페 · 브런치 요약용"));
+    assert.equal(activeSocial.includes("**"), false);
+
+    const indexPath = path.join(dir, "dist-social", "INDEX.md");
+    assert.ok(fs.existsSync(indexPath));
+    const indexMd = fs.readFileSync(indexPath, "utf8");
+    assert.ok(indexMd.includes("sample-post.md"));
+    assert.ok(indexMd.includes("SaaS 제휴"));
   });
 });
 
