@@ -1,0 +1,33 @@
+siteTitle: "AI 데스크랩"
+siteDescription: "AI·업무 생산성 툴과 재택 작업 환경을 공식 문서 기준으로 비교·정리하는 큐레이션 노트"
+siteUrl: "https://example.github.io"
+base: "/ai-desk-pipeline"
+author: "AI 데스크랩 편집팀"
+locale: "ko-KR"
+
+disclosureTexts:
+  general: "이 글에는 제휴 링크가 포함되어 있으며, 링크를 통해 구매하거나 구독할 경우 운영자에게 소정의 수수료가 지급될 수 있습니다. 수수료는 독자의 결제 금액에 영향을 주지 않습니다."
+  coupang: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+
+forbiddenPhrases:
+  - "직접 써보니"
+  - "제가 직접 구매해"
+  - "내가 직접 써본"
+  - "100% 보장"
+  - "무조건 수익"
+  - "확정 수익"
+  - "기적의"
+
+categories:
+  - id: "ai-tools"
+    label: "AI 툴"
+    description: "노트·검색·코딩 등 실무형 AI 서비스 비교"
+  - id: "productivity"
+    label: "생산성"
+    description: "지식관리·협업·문서 도구 정리"
+  - id: "desk-gear"
+    label: "작업 환경"
+    description: "키보드·모니터·데스크 셋업 장비 비교"
+  - id: "workflow"
+    label: "자동화 워크플로우"
+    description: "CLI와 에이전트를 결합한 실전 업무 흐름"

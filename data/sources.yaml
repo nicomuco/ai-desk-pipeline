@@ -1,0 +1,16 @@
+sources:
+  - id: openai-blog
+    name: "OpenAI News"
+    url: "https://openai.com/news/rss.xml"
+    category: ai-tools
+    enabled: true
+  - id: github-blog
+    name: "The GitHub Blog"
+    url: "https://github.blog/feed/"
+    category: workflow
+    enabled: true
+  - id: notion-blog
+    name: "Notion Blog"
+    url: "https://www.notion.so/blog/rss.xml"
+    category: productivity
+    enabled: false

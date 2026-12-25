@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Internal planning workspace
+.superpowers/

@@ -1,0 +1,78 @@
+links:
+  - id: notion-plus
+    name: "Notion"
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: "https://www.notion.com/product/ai"
+    disclosure_type: saas
+    price_note: "무료 플랜 제공 / 유료 요금제 및 AI 애드온은 공식 요금 페이지 기준"
+    commission_note: ""
+    last_checked_at: "2026-12-25"
+  - id: obsidian-sync
+    name: "Obsidian"
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: "https://obsidian.md/"
+    disclosure_type: none
+    price_note: "개인용 로컬 앱 무료 / Sync·Publish 별도 유료 옵션"
+    commission_note: ""
+    last_checked_at: "2026-12-25"
+  - id: cursor-pro
+    name: "Cursor"
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: "https://www.cursor.com/"
+    disclosure_type: saas
+    price_note: "Hobby 무료 티어 및 유료 구독 플랜은 공식 페이지 기준"
+    commission_note: ""
+    last_checked_at: "2026-12-25"
+  - id: vscode-official
+    name: "Visual Studio Code"
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: "https://code.visualstudio.com/"
+    disclosure_type: none
+    price_note: "무료 오픈소스 기반 코드 에디터"
+    commission_note: ""
+    last_checked_at: "2026-12-25"
+  - id: perplexity-pro
+    name: "Perplexity"
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: "https://www.perplexity.ai/"
+    disclosure_type: saas
+    price_note: "기본 검색 무료 / Pro 플랜 별도 유료"
+    commission_note: ""
+    last_checked_at: "2026-12-25"
+  - id: keychron-q1
+    name: "Keychron Q1 Series"
+    category: hardware
+    provider: coupang
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: "https://www.keychron.com/"
+    disclosure_type: coupang
+    price_note: "국내외 유통가 및 옵션별 가격 변동 가능"
+    commission_note: ""
+    last_checked_at: "2026-12-25"
+  - id: logitech-mx-keys
+    name: "Logitech MX Keys S"
+    category: hardware
+    provider: coupang
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: "https://www.logitech.com/"
+    disclosure_type: coupang
+    price_note: "국내 정발가·할인 행사에 따라 변동 가능"
+    commission_note: ""
+    last_checked_at: "2026-12-25"
