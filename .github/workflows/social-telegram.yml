@@ -1,0 +1,77 @@
+name: Auto Post to Telegram
+
+on:
+  schedule:
+    # 매일 오전 09:00 KST (00:00 UTC)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "실제 전송 대신 다음 게시 예정 메시지만 미리보기"
+        required: false
+        type: boolean
+        default: false
+      slug:
+        description: "특정 슬러그만 지정 게시 (비워두면 INDEX.md 순서대로 다음 1편)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "social-telegram"
+  cancel-in-progress: false
+
+jobs:
+  post-telegram:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Post next summary to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          INPUT_SLUG: ${{ inputs.slug || '' }}
+        run: |
+          if [ "$INPUT_DRY_RUN" != "true" ] && { [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; }; then
+            echo "TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID Secrets가 아직 설정되지 않아 자동 게시를 건너뜁니다."
+            npm run pipe -- post-telegram --status
+            exit 0
+          fi
+
+          ARGS=("post-telegram")
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          fi
+          if [ -n "$INPUT_SLUG" ]; then
+            ARGS+=("--slug" "$INPUT_SLUG")
+          fi
+
+          npm run pipe -- "${ARGS[@]}"
+
+      - name: Commit updated social-posted.yaml
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if git diff --quiet data/social-posted.yaml; then
+            echo "변경된 게시 기록이 없습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/social-posted.yaml
+          git commit -m "chore(social): record telegram auto-post [skip ci]"
+          git push origin HEAD:main

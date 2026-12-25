@@ -82,3 +82,13 @@ export interface DisclosureSummary {
   hasCoupang: boolean;
   activeLinkIds: string[];
 }
+
+export interface SocialPostedEntry {
+  slug: string;
+  posted_at: string;
+  message_id?: number;
+}
+
+export interface SocialPostedFile {
+  telegram: SocialPostedEntry[];
+}

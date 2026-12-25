@@ -87,3 +87,8 @@
 - **Command**: `npm run pipe -- share --all; npx tsc --noEmit; npm run pipe -- check --target all; npm test; git push origin main`
 - **Status**: Success
 - **Output/Note**: `cli/commands/share.ts`를 텔레그램·X/스레드·스레드/인스타 캡션·네이버 블로그/카페/브런치 4채널 + 마크다운 평문 정리 + 해시태그 + 전 채널 쿠팡 공식 문구 + `dist-social/INDEX.md`(수익형 2:정보형 1 교차 배포표) 자동 생성으로 확장. 9편 재생성, 타입 오류 0건, 테스트 31/31 통과.
+
+### [2026-12-26 00:04:40] 텔레그램 자동 게시 봇 파이프라인 추가 및 Push
+- **Command**: `npm run pipe -- post-telegram --status; npm run pipe -- post-telegram --dry-run; npx tsc --noEmit; npm test; git push origin main`
+- **Status**: Success
+- **Output/Note**: `cli/commands/post-telegram.ts`, `data/social-posted.yaml`, `.github/workflows/social-telegram.yml`(매일 09:00 KST, Secrets 미등록 시 안전 스킵, `[skip ci]` 자동 기록 커밋), `tests/social-telegram.test.ts` 추가. 타입 오류 0건, 테스트 34/34 통과.

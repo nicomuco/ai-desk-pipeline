@@ -6,6 +6,7 @@ import { z } from "zod";
 import type {
   LinksFile,
   SiteConfig,
+  SocialPostedFile,
   SourcesFile,
   TopicsFile,
 } from "./types.ts";
@@ -206,4 +207,27 @@ export function loadTopics(root?: string): TopicsFile {
 export function saveTopics(data: TopicsFile, root?: string): void {
   const validated = TopicsFileSchema.parse(data);
   saveYamlAtomic(path.join(getProjectRoot(root), "data", "topics.yaml"), validated);
+}
+
+export const SocialPostedFileSchema: z.ZodType<SocialPostedFile> = z.object({
+  telegram: z.array(
+    z.object({
+      slug: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+      posted_at: z.string().min(1),
+      message_id: z.number().int().optional(),
+    })
+  ),
+});
+
+export function loadSocialPosted(root?: string): SocialPostedFile {
+  const filePath = path.join(getProjectRoot(root), "data", "social-posted.yaml");
+  if (!fs.existsSync(filePath)) {
+    return { telegram: [] };
+  }
+  return loadYamlValidated(filePath, SocialPostedFileSchema);
+}
+
+export function saveSocialPosted(data: SocialPostedFile, root?: string): void {
+  const validated = SocialPostedFileSchema.parse(data);
+  saveYamlAtomic(path.join(getProjectRoot(root), "data", "social-posted.yaml"), validated);
 }
