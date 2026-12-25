@@ -72,3 +72,8 @@
 - **Command**: `npm run pipe -- share --all; npm run pipe -- check --target all; npm run build; npm test`
 - **Status**: Success
 - **Output/Note**: Make 가입 및 Wise 계정(`j12col@gmail.com`) 생성 후 발급된 제휴 링크(`https://www.make.com/en/register?pc=nicomuco`)를 `data/links.yaml`의 `make-official`에 `status: active`로 반영. `n8n-vs-zapier-vs-make` 포스트 상단 제휴 고지 배너·`rel="sponsored noopener noreferrer"`·하단 제휴 카드·`dist-social/` `[제휴 링크 포함]` 및 `#광고` 자동 전환 확인. 13페이지 빌드 및 테스트 31/31 통과.
+
+### [2026-12-25 23:40:20] 수익형 글 2편 추가(Make 입문 · 재택 데스크 셋업) 및 Push
+- **Command**: `npm run pipe -- approve --slug make-automation-starter-guide; npm run pipe -- approve --slug remote-desk-setup-checklist; npm run pipe -- check --target all; npm run build; npm test; git push origin main`
+- **Status**: Success
+- **Output/Note**: `make-automation-starter-guide`(Make 제휴 링크 포함, 광고표기=true), `remote-desk-setup-checklist`(쿠팡 실링크 6건 조합, 광고표기=true) 승인 및 `dist-social/` 요약본 생성. 정적 빌드 15페이지, 품질 검사 통과, 테스트 31/31 통과. (`.gitconfig` 빈 `credential.helper` 정리 후 터미널 Push 정상화 완료.)

@@ -133,3 +133,46 @@ topics:
     priority: 1
     slug: anker-8in1-vs-codeway-12in1-hub
     created_at: 2026-12-25T22:52:00+09:00
+  - id: topic-20261225-008
+    status: approved
+    title: "Make 업무 자동화 입문 가이드: 비개발자 첫 시나리오 설계 5단계"
+    category: workflow
+    keywords:
+      - Make 사용법
+      - 업무 자동화
+      - 노코드 자동화
+      - 시나리오 설계
+    summary: 무료 플랜 한도(월 1,000 크레딧·활성 시나리오 2개) 안에서 Make의 트리거·액션·라우터·필터를 활용해 첫 자동화를 설계하는 기준을 정리합니다.
+    source_urls:
+      - https://www.make.com/
+      - https://www.make.com/en/help/
+    link_ids:
+      - make-official
+      - notion-plus
+    priority: 1
+    slug: make-automation-starter-guide
+    created_at: 2026-12-25T23:40:00+09:00
+  - id: topic-20261225-009
+    status: approved
+    title: "재택근무 데스크 셋업 체크리스트: 키보드·마우스·USB-C 허브 조합 기준"
+    category: desk-gear
+    keywords:
+      - 재택근무
+      - 데스크 셋업
+      - 무선 키보드
+      - USB-C 허브
+    summary: 노트북 기반 재택·하이브리드 환경에서 키보드, 마우스, USB-C 멀티허브를 예산과 업무 유형별로 어떻게 조합하면 좋은지 정리합니다.
+    source_urls:
+      - https://www.logitech.com/
+      - https://www.keychron.com/
+      - https://www.anker.com/
+    link_ids:
+      - keychron-q1
+      - logitech-mx-keys
+      - logitech-mx-master-3s
+      - logitech-lift
+      - anker-usbc-hub
+      - codeway-usbc-hub
+    priority: 1
+    slug: remote-desk-setup-checklist
+    created_at: 2026-12-25T23:40:00+09:00
