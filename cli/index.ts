@@ -1,0 +1,69 @@
+import { runApproveCommand } from "./commands/approve.ts";
+import { runCheckCommand } from "./commands/check.ts";
+import { runCollectCommand } from "./commands/collect.ts";
+import { runDraftCommand } from "./commands/draft.ts";
+import { runLinksCommand } from "./commands/links.ts";
+import { runPublishCommand } from "./commands/publish.ts";
+import { runShareCommand } from "./commands/share.ts";
+
+function printHelp(): void {
+  console.log(`AI 데스크랩 CLI 파이프라인
+
+사용법: npm run pipe -- <command> [options]
+
+명령어:
+  collect [--dry-run] [--limit N]                  RSS/Atom 피드 글감 수집 및 중복 제거
+  links list | add | check                         제휴/공식 링크 레지스트리 관리·상태 점검
+  draft --topic <id> [--provider hybrid|gemini]    프롬프트 번들 + 초안 골격 생성
+  check [--target drafts|posts|all] [--slug <s>]   품질·고지문·링크·금지어 검증
+  approve --slug <slug>                            검증 통과 초안 승인 이동 + 공유본 생성
+  share --slug <slug> | --all                      텔레그램/X/스레드 공유 요약본 생성
+  publish [--dry-run] [--message "..."]            검증·빌드·선별 스테이징 후 origin push
+`);
+}
+
+async function main(): Promise<void> {
+  const [, , cmd, ...rest] = process.argv;
+
+  if (!cmd || cmd === "--help" || cmd === "-h" || cmd === "help") {
+    printHelp();
+    process.exitCode = 0;
+    return;
+  }
+
+  let code = 0;
+  switch (cmd) {
+    case "collect":
+      code = await runCollectCommand(rest);
+      break;
+    case "links":
+      code = await runLinksCommand(rest);
+      break;
+    case "draft":
+      code = await runDraftCommand(rest);
+      break;
+    case "check":
+      code = await runCheckCommand(rest);
+      break;
+    case "approve":
+      code = await runApproveCommand(rest);
+      break;
+    case "share":
+      code = await runShareCommand(rest);
+      break;
+    case "publish":
+      code = await runPublishCommand(rest);
+      break;
+    default:
+      console.error(`알 수 없는 명령어입니다: ${cmd}`);
+      printHelp();
+      code = 1;
+      break;
+  }
+  process.exitCode = code;
+}
+
+main().catch((err) => {
+  console.error(err instanceof Error ? err.message : String(err));
+  process.exitCode = 1;
+});
