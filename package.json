@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "pipe": "node --import tsx cli/index.ts",
+    "pipe": "node --env-file-if-exists=.env --import tsx cli/index.ts",
     "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {

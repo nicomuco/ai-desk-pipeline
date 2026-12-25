@@ -8,10 +8,11 @@ export async function GET() {
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
 
+  const siteRoot = new URL(withBase("", site.base), site.siteUrl).toString();
   return rss({
     title: site.siteTitle,
     description: site.siteDescription,
-    site: site.siteUrl,
+    site: siteRoot,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,

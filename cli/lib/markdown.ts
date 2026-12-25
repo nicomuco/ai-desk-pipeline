@@ -1,5 +1,4 @@
-import matter from "gray-matter";
-import { stringify as stringifyYaml } from "yaml";
+import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 
 export interface PostFrontmatter {
   title: string;
@@ -24,10 +23,26 @@ export function parseMarkdownDoc(raw: string): {
   content: string;
 } {
   const normalized = normalizeNewlines(raw);
-  const parsed = matter(normalized);
+  if (!normalized.startsWith("---\n")) {
+    return { data: {}, content: normalized };
+  }
+  const endMarker = normalized.indexOf("\n---", 4);
+  if (endMarker === -1) {
+    return { data: {}, content: normalized };
+  }
+  const afterMarker = normalized.slice(endMarker + 4);
+  if (afterMarker.length > 0 && !afterMarker.startsWith("\n")) {
+    return { data: {}, content: normalized };
+  }
+  const yamlBlock = normalized.slice(4, endMarker);
+  const parsed = parseYaml(yamlBlock);
+  const data =
+    parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : {};
   return {
-    data: (parsed.data ?? {}) as Record<string, unknown>,
-    content: parsed.content,
+    data,
+    content: afterMarker.replace(/^\n/, ""),
   };
 }
 

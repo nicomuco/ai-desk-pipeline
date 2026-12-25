@@ -208,3 +208,38 @@ test("publish aborts without origin remote or when build fails", async () => {
     buildFail.cleanup();
   }
 });
+
+test("publish does not mark unrelated approved topics when 0 approved posts exist and ignores pre-staged non-publish files", async () => {
+  const env = setupTempGitWorkspace({ withRemote: true });
+  try {
+    // Post is already published, while an unrelated topic is still approved (not yet moved to posts)
+    const postPath = path.join(env.dir, "src", "content", "posts", "sample-post.md");
+    fs.writeFileSync(
+      postPath,
+      fs.readFileSync(postPath, "utf8").replace('status: "approved"', 'status: "published"'),
+      "utf8"
+    );
+    // Pre-stage an unreviewed WIP draft manually
+    git(env.dir, ["add", "content/drafts/wip.md"]);
+    fs.writeFileSync(
+      path.join(env.dir, "dist-social", "sample-post.md"),
+      "# updated summary\n",
+      "utf8"
+    );
+
+    const code = await runPublishCommand(["--message", "sync summary only"], env.dir, {
+      runBuild: () => {},
+    });
+    assert.equal(code, 0);
+
+    // Unrelated approved topic must remain approved
+    assert.equal(loadTopics(env.dir).topics[0].status, "approved");
+
+    // Pre-staged WIP draft must NOT be included in commit
+    const committedFiles = git(env.dir, ["show", "--name-only", "--pretty=format:", "HEAD"]);
+    assert.ok(committedFiles.includes("dist-social/sample-post.md"));
+    assert.equal(committedFiles.includes("content/drafts/wip.md"), false);
+  } finally {
+    env.cleanup();
+  }
+});

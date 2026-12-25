@@ -8,7 +8,18 @@ export interface LinkToken {
 }
 
 const TOKEN_SOURCE = /\{\{link:([a-z0-9][a-z0-9-]*)(?:\|([^}]+))?\}\}/;
-const WRAPPED_TOKEN_REGEX = /\[[^\]]*\]\(\{\{link:[^)]+\}\}\)/g;
+const VALID_TOKEN_FULL = /^\{\{link:[a-z0-9][a-z0-9-]*(?:\|[^}]+)?\}\}$/;
+const ANY_TOKEN_OPEN = /\{\{link:[^}\n]*\}?\}?/g;
+const WRAPPED_TOKEN_REGEX = /\[[^\]]*\]\(<?\{\{link:[^)>\n]+\}\}>?\)/g;
+
+function isHttpUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
 
 export function extractLinkTokens(markdown: string): LinkToken[] {
   const regex = new RegExp(TOKEN_SOURCE.source, "g");
@@ -21,6 +32,17 @@ export function extractLinkTokens(markdown: string): LinkToken[] {
     });
   }
   return tokens;
+}
+
+export function detectMalformedLinkTokens(markdown: string): string[] {
+  const hits: string[] = [];
+  for (const match of markdown.matchAll(ANY_TOKEN_OPEN)) {
+    const raw = match[0];
+    if (!VALID_TOKEN_FULL.test(raw)) {
+      hits.push(raw);
+    }
+  }
+  return hits;
 }
 
 export function detectMarkdownWrappedLinkTokens(markdown: string): string[] {
@@ -38,8 +60,8 @@ export function resolveLinkTarget(link: LinkItem): {
   }
   if (link.status === "active") {
     const affiliateUrl = link.affiliate_url.trim();
-    if (!affiliateUrl) {
-      throw new Error(`active 링크(${link.id})의 affiliate_url이 비어 있습니다.`);
+    if (!affiliateUrl || !isHttpUrl(affiliateUrl)) {
+      throw new Error(`active 링크(${link.id})의 affiliate_url이 유효한 http(s) URL이 아닙니다.`);
     }
     return {
       href: affiliateUrl,
@@ -47,8 +69,12 @@ export function resolveLinkTarget(link: LinkItem): {
       isAffiliate: true,
     };
   }
+  const officialUrl = link.official_url.trim();
+  if (!officialUrl || !isHttpUrl(officialUrl)) {
+    throw new Error(`링크(${link.id})의 official_url이 유효한 http(s) URL이 아닙니다.`);
+  }
   return {
-    href: link.official_url.trim(),
+    href: officialUrl,
     rel: "noopener noreferrer",
     isAffiliate: false,
   };

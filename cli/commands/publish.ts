@@ -72,7 +72,7 @@ function markApprovedAsPublished(root: string): string[] {
   const topicsFile = loadTopics(root);
   let topicsChanged = false;
   for (const topic of topicsFile.topics) {
-    if (topic.status === "approved" && (!updatedSlugs.length || updatedSlugs.includes(topic.slug))) {
+    if (topic.status === "approved" && updatedSlugs.includes(topic.slug)) {
       topic.status = "published";
       topicsChanged = true;
     }
@@ -151,13 +151,13 @@ export async function runPublishCommand(
   }
   runGit(projectRoot, ["add", "--", ...existingPaths]);
 
-  const staged = runGit(projectRoot, ["diff", "--cached", "--name-only"]);
+  const staged = runGit(projectRoot, ["diff", "--cached", "--name-only", "--", ...existingPaths]);
   if (!staged) {
     console.log("커밋할 발행 변경 사항이 없습니다.");
     return 0;
   }
 
-  runGit(projectRoot, ["commit", "-m", message]);
+  runGit(projectRoot, ["commit", "--only", "-m", message, "--", ...existingPaths]);
   runGit(projectRoot, ["push", "origin", "HEAD"]);
 
   console.log(

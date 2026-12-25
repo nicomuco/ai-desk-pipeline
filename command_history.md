@@ -14,3 +14,8 @@
 - **Command**: `npm test; npx tsc --noEmit; npm run build; npm run pipe -- publish --dry-run`
 - **Status**: Success
 - **Output/Note**: 테스트 26/26 통과(샌드박스 외부에서 Git bare remote push 테스트 포함), `tsc --noEmit` 오류 0건, Astro 정적 빌드 9페이지 + `sitemap-index.xml` + `rss.xml` 생성 완료. `share.ts`의 요약본 `{{link:...}}` 토큰 평문 치환 및 `publish.ts`의 `node_modules/astro/astro.js` 경로 + `ASTRO_TELEMETRY_DISABLED=1` 수정 완료.
+
+### [2026-12-25 16:16:10] 최종 코드 리뷰 지적 사항 8건 수정 및 전체 검증
+- **Command**: `npm test; npx tsc --noEmit; npm run pipe -- check --target all; npm run build`
+- **Status**: Success
+- **Output/Note**: 31/31 테스트 통과, 타입 오류 0건, 정적 빌드 9페이지 + `rss.xml`(`base` 경로 반영) + `sitemap-index.xml` 정상 생성. `gray-matter` 전역 캐시 버그 제거(`yaml` 직접 파싱으로 교체) 포함.

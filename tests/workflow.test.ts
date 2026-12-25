@@ -259,3 +259,89 @@ test("approve rejects invalid draft, approves valid draft, and share toggles ad 
     assert.ok(activeSocial.includes("Notion"));
   });
 });
+
+test("checkMarkdownFile catches forbidden description, invalid date/category, malformed link token, and bad YAML", async () => {
+  await withTempWorkspace(async (dir) => {
+    const site = loadSiteConfig(dir);
+    const linkMap = new Map<string, LinkItem>(loadLinks(dir).links.map((l) => [l.id, l]));
+
+    const badMeta = `---
+title: "제목"
+description: "직접 써보니 최고"
+slug: "bad-meta"
+pubDate: "2026-99-99"
+updatedDate: "2026-12-25"
+category: "unknown-cat"
+tags: [123]
+sources: ["not-a-url"]
+links: ["notion-plus"]
+status: "draft"
+---
+
+## 핵심 요약
+- {{link:Bad_ID}} 테스트
+
+## 비교표
+| a | b |
+| --- | --- |
+| 1 | 2 |
+
+## 장단점 및 추천 대상
+- 좋음
+
+## 출처 및 확인일
+- https://example.com
+`;
+    const issues = checkMarkdownFile("bad-meta.md", badMeta, { site, linkMap, target: "drafts" });
+    const rules = new Set(issues.map((i) => i.rule));
+    assert.ok(rules.has("forbidden-phrase"));
+    assert.ok(rules.has("invalid-date"));
+    assert.ok(rules.has("invalid-category"));
+    assert.ok(rules.has("invalid-frontmatter"));
+    assert.ok(rules.has("malformed-link-token"));
+
+    // Broken YAML frontmatter reported as CheckIssue instead of throwing
+    fs.mkdirSync(path.join(dir, "content", "drafts"), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, "content", "drafts", "broken-yaml.md"),
+      "---\ntitle: [unclosed\n---\n\nbody\n",
+      "utf8"
+    );
+    const yamlIssues = checkAll({ target: "drafts", root: dir });
+    assert.ok(yamlIssues.some((i) => i.rule === "invalid-frontmatter"));
+  });
+});
+
+test("approve blocks slug collision with existing post and filename/slug mismatch", async () => {
+  await withTempWorkspace(async (dir) => {
+    const draftsDir = path.join(dir, "content", "drafts");
+    const postsDir = path.join(dir, "src", "content", "posts");
+    fs.mkdirSync(draftsDir, { recursive: true });
+    fs.mkdirSync(postsDir, { recursive: true });
+
+    // Existing published post with slug sample-post
+    fs.writeFileSync(
+      path.join(postsDir, "sample-post.md"),
+      buildValidPost({ slug: "sample-post", status: "published" }),
+      "utf8"
+    );
+    // Draft with same slug must be blocked without overwriting existing post
+    fs.writeFileSync(
+      path.join(draftsDir, "sample-post.md"),
+      buildValidPost({ slug: "sample-post" }),
+      "utf8"
+    );
+    assert.equal(await runApproveCommand(["--slug", "sample-post"], dir), 1);
+    const existingPost = fs.readFileSync(path.join(postsDir, "sample-post.md"), "utf8");
+    assert.ok(existingPost.includes('status: "published"'));
+
+    // Filename vs frontmatter slug mismatch blocked
+    fs.writeFileSync(
+      path.join(draftsDir, "mismatch.md"),
+      buildValidPost({ slug: "other-slug" }),
+      "utf8"
+    );
+    assert.equal(await runApproveCommand(["--slug", "mismatch"], dir), 1);
+    assert.ok(fs.existsSync(path.join(draftsDir, "mismatch.md")));
+  });
+});

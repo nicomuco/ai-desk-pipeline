@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   deriveDisclosure,
+  detectMalformedLinkTokens,
   detectMarkdownWrappedLinkTokens,
   extractLinkTokens,
 } from "./links-token.ts";
@@ -47,13 +48,33 @@ function isHttpUrl(value: string): boolean {
   }
 }
 
+function isValidCalendarDate(text: string): boolean {
+  if (!DATE_RE.test(text)) return false;
+  const parsed = new Date(`${text}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === text;
+}
+
 export function checkMarkdownFile(
   filePath: string,
   rawContent: string,
   ctx: { site: SiteConfig; linkMap: Map<string, LinkItem>; target: "drafts" | "posts" }
 ): CheckIssue[] {
   const issues: CheckIssue[] = [];
-  const { data, content } = parseMarkdownDoc(rawContent);
+  let data: Record<string, unknown>;
+  let content: string;
+  try {
+    const parsed = parseMarkdownDoc(rawContent);
+    data = parsed.data;
+    content = parsed.content;
+  } catch (err) {
+    return [
+      {
+        file: filePath,
+        rule: "invalid-frontmatter",
+        message: `frontmatter YAML 파싱 실패: ${err instanceof Error ? err.message : String(err)}`,
+      },
+    ];
+  }
   const body = normalizeNewlines(content);
 
   // 1. Required frontmatter fields
@@ -76,35 +97,47 @@ export function checkMarkdownFile(
     const val = data[dateField];
     if (val !== undefined && val !== null) {
       const text = val instanceof Date ? val.toISOString().slice(0, 10) : String(val).trim();
-      if (!DATE_RE.test(text)) {
+      if (!isValidCalendarDate(text)) {
         issues.push({
           file: filePath,
           rule: "invalid-date",
-          message: `${dateField} 형식은 YYYY-MM-DD여야 합니다 (현재: ${text})`,
+          message: `${dateField}은(는) 유효한 YYYY-MM-DD 날짜여야 합니다 (현재: ${text})`,
         });
       }
     }
   }
 
-  if (data.tags !== undefined && !Array.isArray(data.tags)) {
+  const allowedCategories = new Set(ctx.site.categories.map((c) => c.id));
+  if (typeof data.category === "string" && data.category.trim() && !allowedCategories.has(data.category.trim())) {
     issues.push({
       file: filePath,
-      rule: "invalid-frontmatter",
-      message: "tags는 배열이어야 합니다.",
+      rule: "invalid-category",
+      message: `허용되지 않은 category입니다: "${data.category}" (허용: ${[...allowedCategories].join(", ")})`,
     });
   }
-  if (data.sources !== undefined && !Array.isArray(data.sources)) {
+
+  if (data.tags !== undefined && (!Array.isArray(data.tags) || data.tags.some((v) => typeof v !== "string"))) {
     issues.push({
       file: filePath,
       rule: "invalid-frontmatter",
-      message: "sources는 배열이어야 합니다.",
+      message: "tags는 문자열 배열이어야 합니다.",
     });
   }
-  if (data.links !== undefined && !Array.isArray(data.links)) {
+  if (
+    data.sources !== undefined &&
+    (!Array.isArray(data.sources) || data.sources.some((v) => typeof v !== "string" || !isHttpUrl(v)))
+  ) {
     issues.push({
       file: filePath,
       rule: "invalid-frontmatter",
-      message: "links는 배열이어야 합니다.",
+      message: "sources는 유효한 http(s) URL 문자열 배열이어야 합니다.",
+    });
+  }
+  if (data.links !== undefined && (!Array.isArray(data.links) || data.links.some((v) => typeof v !== "string"))) {
+    issues.push({
+      file: filePath,
+      rule: "invalid-frontmatter",
+      message: "links는 문자열 배열이어야 합니다.",
     });
   }
 
@@ -129,7 +162,16 @@ export function checkMarkdownFile(
     });
   }
 
-  // 2. Link token validation & wrapped token prohibition
+  // 2. Link token validation, malformed token & wrapped token prohibition
+  const malformed = detectMalformedLinkTokens(body);
+  for (const hit of malformed) {
+    issues.push({
+      file: filePath,
+      rule: "malformed-link-token",
+      message: `잘못된 링크 토큰 형식입니다 (소문자·숫자·하이픈 ID 및 닫는 중괄호 필수): ${hit}`,
+    });
+  }
+
   const wrapped = detectMarkdownWrappedLinkTokens(body);
   for (const hit of wrapped) {
     issues.push({
@@ -184,7 +226,11 @@ export function checkMarkdownFile(
 
   // 4. Forbidden phrases
   for (const phrase of ctx.site.forbiddenPhrases) {
-    if (body.includes(phrase) || String(data.title ?? "").includes(phrase)) {
+    if (
+      body.includes(phrase) ||
+      String(data.title ?? "").includes(phrase) ||
+      String(data.description ?? "").includes(phrase)
+    ) {
       issues.push({
         file: filePath,
         rule: "forbidden-phrase",
@@ -244,8 +290,15 @@ export function checkAll(options: {
       const fullPath = path.join(target.dir, fileName);
       const relPath = path.relative(root, fullPath).replace(/\\/g, "/");
       const raw = fs.readFileSync(fullPath, "utf8");
-      const { data } = parseMarkdownDoc(raw);
-      const docSlug = typeof data.slug === "string" ? data.slug.trim() : fileName.slice(0, -3);
+      let docSlug = fileName.slice(0, -3);
+      try {
+        const { data } = parseMarkdownDoc(raw);
+        if (typeof data.slug === "string" && data.slug.trim()) {
+          docSlug = data.slug.trim();
+        }
+      } catch {
+        // Defer YAML syntax error reporting to checkMarkdownFile below
+      }
 
       if (options.slug && docSlug !== options.slug && fileName !== `${options.slug}.md`) {
         continue;

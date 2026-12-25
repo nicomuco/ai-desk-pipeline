@@ -133,3 +133,45 @@ test("runDraftCommand gemini returns code 1 when GEMINI_API_KEY is unset and lea
     }
   });
 });
+
+test("runDraftCommand refuses approved/published topic and prevents slug collision with existing posts", async () => {
+  await withTempWorkspace(async (dir) => {
+    const topicsFile = loadTopics(dir);
+    topicsFile.topics[0].status = "published";
+    topicsFile.topics[0].slug = "existing-slug";
+    saveTopics(topicsFile, dir);
+
+    const codePublished = await runDraftCommand(["--topic", "topic-1"], dir);
+    assert.equal(codePublished, 1);
+    assert.equal(loadTopics(dir).topics[0].status, "published");
+
+    // Another queued topic specifying the same slug as an existing post frontmatter must deduplicate
+    const postsDir = path.join(dir, "src", "content", "posts");
+    fs.mkdirSync(postsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(postsDir, "different-file.md"),
+      `---\ntitle: "Existing"\nslug: "taken-slug"\n---\n`,
+      "utf8"
+    );
+    const t2 = loadTopics(dir);
+    t2.topics.push({
+      id: "topic-2",
+      status: "queued",
+      title: "Second Topic",
+      category: "ai-tools",
+      keywords: [],
+      summary: "",
+      source_urls: [],
+      link_ids: [],
+      priority: 1,
+      slug: "taken-slug",
+      created_at: "2026-12-25T15:00:00+09:00",
+    });
+    saveTopics(t2, dir);
+
+    const codeDup = await runDraftCommand(["--topic", "topic-2"], dir);
+    assert.equal(codeDup, 0);
+    const updated = loadTopics(dir).topics.find((t) => t.id === "topic-2")!;
+    assert.notEqual(updated.slug, "taken-slug");
+  });
+});

@@ -3,7 +3,7 @@ import path from "node:path";
 import { GeminiLlmAdapter } from "../adapters/llm/gemini.ts";
 import { HybridLlmAdapter } from "../adapters/llm/hybrid.ts";
 import { parseArgs } from "../lib/args.ts";
-import { createSafeSlug, serializeMarkdownDoc } from "../lib/markdown.ts";
+import { createSafeSlug, parseMarkdownDoc, serializeMarkdownDoc } from "../lib/markdown.ts";
 import {
   getProjectRoot,
   loadLinks,
@@ -12,14 +12,21 @@ import {
   saveTopics,
 } from "../lib/store.ts";
 
-function collectExistingSlugs(root: string): Set<string> {
-  const slugs = new Set<string>();
+function collectExistingSlugs(root: string, otherTopicSlugs: string[] = []): Set<string> {
+  const slugs = new Set<string>(otherTopicSlugs.filter(Boolean));
   for (const relDir of ["content/drafts", "src/content/posts"]) {
     const dir = path.join(root, relDir);
     if (!fs.existsSync(dir)) continue;
     for (const entry of fs.readdirSync(dir)) {
-      if (entry.endsWith(".md")) {
-        slugs.add(entry.slice(0, -3));
+      if (!entry.endsWith(".md")) continue;
+      slugs.add(entry.slice(0, -3));
+      try {
+        const { data } = parseMarkdownDoc(fs.readFileSync(path.join(dir, entry), "utf8"));
+        if (typeof data.slug === "string" && data.slug.trim()) {
+          slugs.add(data.slug.trim());
+        }
+      } catch {
+        // Ignore broken drafts during slug scanning
       }
     }
   }
@@ -51,16 +58,24 @@ export async function runDraftCommand(args: string[], root?: string): Promise<nu
     console.error(`data/topics.yaml에서 토픽을 찾을 수 없습니다: ${topicId}`);
     return 1;
   }
+  if (topic.status === "approved" || topic.status === "published") {
+    console.error(
+      `초안 생성 거부: 이미 ${topic.status} 상태인 토픽입니다 (${topicId}). 수정이 필요하면 src/content/posts/의 글을 직접 편집하거나 새 토픽을 등록하세요.`
+    );
+    return 1;
+  }
 
   const linkMap = new Map(linksFile.links.map((l) => [l.id, l]));
   const selectedLinks = topic.link_ids
     .map((id) => linkMap.get(id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-  const existingSlugs = collectExistingSlugs(projectRoot);
-  const slug = slugOverride
-    ? createSafeSlug(slugOverride, topic.id, existingSlugs)
-    : topic.slug || createSafeSlug(topic.title, topic.id, existingSlugs);
+  const otherTopicSlugs = topicsFile.topics
+    .filter((t) => t.id !== topic.id && t.slug.trim())
+    .map((t) => t.slug.trim());
+  const existingSlugs = collectExistingSlugs(projectRoot, otherTopicSlugs);
+  const candidate = slugOverride || topic.slug || topic.title;
+  const slug = createSafeSlug(candidate, topic.id, existingSlugs);
 
   const today = new Date().toISOString().slice(0, 10);
   const adapter = provider === "gemini" ? new GeminiLlmAdapter() : new HybridLlmAdapter();

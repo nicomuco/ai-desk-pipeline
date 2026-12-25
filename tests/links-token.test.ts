@@ -76,6 +76,20 @@ test("extractLinkTokens parses plain and labeled tokens with CRLF line endings",
 test("detectMarkdownWrappedLinkTokens catches markdown-wrapped tokens only", () => {
   const md = "정상 {{link:notion-plus}} / 오용 [노션]({{link:notion-plus}}) / 일반 [링크](https://example.com)";
   assert.deepEqual(detectMarkdownWrappedLinkTokens(md), ["[노션]({{link:notion-plus}})"]);
+  assert.deepEqual(detectMarkdownWrappedLinkTokens("[노션](<{{link:notion-plus}}>)"), [
+    "[노션](<{{link:notion-plus}}>)",
+  ]);
+});
+
+test("resolveLinkTarget rejects non-http(s) affiliate_url", () => {
+  assert.throws(
+    () =>
+      resolveLinkTarget({
+        ...sampleLinks[1],
+        affiliate_url: "javascript:alert(1)",
+      }),
+    /http/
+  );
 });
 
 test("resolveLinkTarget resolves active, pending_affiliate, and rejects paused", () => {
