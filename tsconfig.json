@@ -4,6 +4,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "strict": true,
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
@@ -11,5 +12,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["cli/**/*.ts", "src/**/*.ts", "tests/**/*.ts", "astro.config.ts"]
+  "include": [".astro/types.d.ts", "cli/**/*.ts", "src/**/*.ts", "tests/**/*.ts", "astro.config.ts"]
 }

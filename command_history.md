@@ -9,3 +9,8 @@
 - **Command**: `npm --prefix C:\Users\koko2021\.gemini\antigravity\scratch\ai-desk-pipeline install`
 - **Status**: Success
 - **Output/Note**: 344개 패키지 설치 완료 (`astro`, `tsx`, `yaml`, `zod`, `fast-xml-parser`, `gray-matter`, `@google/genai` 등).
+
+### [2026-12-25 16:01:30] 전체 테스트 · 타입 체크 · Astro 빌드 검증
+- **Command**: `npm test; npx tsc --noEmit; npm run build; npm run pipe -- publish --dry-run`
+- **Status**: Success
+- **Output/Note**: 테스트 26/26 통과(샌드박스 외부에서 Git bare remote push 테스트 포함), `tsc --noEmit` 오류 0건, Astro 정적 빌드 9페이지 + `sitemap-index.xml` + `rss.xml` 생성 완료. `share.ts`의 요약본 `{{link:...}}` 토큰 평문 치환 및 `publish.ts`의 `node_modules/astro/astro.js` 경로 + `ASTRO_TELEMETRY_DISABLED=1` 수정 완료.

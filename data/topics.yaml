@@ -1,1 +1,58 @@
-topics: []
+topics:
+  - id: topic-20261225-001
+    status: approved
+    title: "AI 노트·지식관리 툴 비교: Notion vs Obsidian 선택 기준"
+    category: productivity
+    keywords:
+      - AI 노트
+      - 지식관리
+      - Notion
+      - Obsidian
+    summary: 클라우드 협업형 Notion과 로컬 마크다운 기반 Obsidian의 저장 방식, 확장성, AI·요금제 구조를 공식 문서 기준으로 비교합니다.
+    source_urls:
+      - https://www.notion.com/product/ai
+      - https://obsidian.md/
+    link_ids:
+      - notion-plus
+      - obsidian-sync
+    priority: 1
+    slug: notion-vs-obsidian-guide
+    created_at: 2026-12-25T15:30:00+09:00
+  - id: topic-20261225-002
+    status: approved
+    title: "AI 코딩 에디터 비교: Cursor vs VS Code 작업 흐름 정리"
+    category: ai-tools
+    keywords:
+      - AI 코딩
+      - Cursor
+      - VS Code
+      - 개발 환경
+    summary: AI 네이티브 편집 흐름을 강조하는 Cursor와 확장 생태계가 강점인 Visual Studio Code의 구조적 차이를 정리합니다.
+    source_urls:
+      - https://www.cursor.com/
+      - https://code.visualstudio.com/
+    link_ids:
+      - cursor-pro
+      - vscode-official
+    priority: 1
+    slug: cursor-vs-vscode-workflow
+    created_at: 2026-12-25T15:35:00+09:00
+  - id: topic-20261225-003
+    status: approved
+    title: "재택·사무용 무선 키보드 비교: Keychron Q1 vs Logitech MX Keys S"
+    category: desk-gear
+    keywords:
+      - 데스크 셋업
+      - 키보드
+      - Keychron
+      - Logitech MX Keys S
+    summary: 커스터마이징 중심의 기계식 키보드 Keychron Q1 시리즈와 저소음·멀티페어링 중심의 Logitech MX Keys S를 공식 사양 기준으로 비교합니다.
+    source_urls:
+      - https://www.keychron.com/
+      - https://www.logitech.com/
+    link_ids:
+      - keychron-q1
+      - logitech-mx-keys
+    priority: 2
+    slug: keychron-q1-vs-mx-keys-s
+    created_at: 2026-12-25T15:40:00+09:00

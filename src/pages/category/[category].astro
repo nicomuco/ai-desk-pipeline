@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate, getSiteData, withBase } from "../../lib/site.ts";
+
+export function getStaticPaths() {
+  const { site } = getSiteData();
+  return site.categories.map((cat) => ({
+    params: { category: cat.id },
+    props: { category: cat },
+  }));
+}
+
+const { category } = Astro.props;
+const { site } = getSiteData();
+const posts = (await getCollection("posts"))
+  .filter((post) => post.data.category === category.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title={category.label} description={category.description} canonicalPath={`category/${category.id}/`}>
+  <section class="hero">
+    <h1>{category.label}</h1>
+    <p>{category.description}</p>
+  </section>
+
+  {posts.length === 0 ? (
+    <p>이 카테고리에 아직 발행된 글이 없습니다.</p>
+  ) : (
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li class="post-card">
+          <div class="post-meta">
+            <span>{formatDate(post.data.pubDate)}</span>
+          </div>
+          <h2>
+            <a href={withBase(`posts/${post.data.slug}/`, site.base)}>{post.data.title}</a>
+          </h2>
+          <p>{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>

@@ -4,6 +4,18 @@ import { parseArgs } from "../lib/args.ts";
 import { deriveDisclosure, extractLinkTokens } from "../lib/links-token.ts";
 import { parseMarkdownDoc } from "../lib/markdown.ts";
 import { getProjectRoot, loadLinks, loadSiteConfig } from "../lib/store.ts";
+import type { LinkItem } from "../lib/types.ts";
+
+function renderLinkTokensAsText(text: string, linkMap: Map<string, LinkItem>): string {
+  return text.replace(
+    /\{\{link:([a-z0-9][a-z0-9-]*)(?:\|([^}]+))?\}\}/g,
+    (_full, id: string, label?: string) => {
+      const trimmedLabel = label?.trim();
+      if (trimmedLabel) return trimmedLabel;
+      return linkMap.get(id)?.name ?? id;
+    }
+  );
+}
 
 function buildPostUrl(siteUrl: string, base: string, slug: string): string {
   const cleanSite = siteUrl.replace(/\/+$/, "");
@@ -70,7 +82,9 @@ export async function runShareCommand(args: string[], root?: string): Promise<nu
     const disclosure = deriveDisclosure([...fmLinks, ...tokenLinks], linkMap, mode);
 
     const postUrl = buildPostUrl(site.siteUrl, site.base, postSlug);
-    const bullets = extractSummaryBullets(content);
+    const bullets = extractSummaryBullets(content).map((b) =>
+      renderLinkTokensAsText(b, linkMap)
+    );
     const bulletBlock =
       bullets.length > 0 ? bullets.map((b) => `- ${b}`).join("\n") : `- ${description}`;
 

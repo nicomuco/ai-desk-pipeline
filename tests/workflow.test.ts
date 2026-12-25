@@ -226,7 +226,14 @@ test("approve rejects invalid draft, approves valid draft, and share toggles ad 
     assert.ok(fs.existsSync(path.join(draftsDir, "sample-post.md")));
 
     // Valid draft moves to posts & creates summary without #광고 (pending_affiliate)
-    fs.writeFileSync(path.join(draftsDir, "sample-post.md"), buildValidPost(), "utf8");
+    fs.writeFileSync(
+      path.join(draftsDir, "sample-post.md"),
+      buildValidPost().replace(
+        "- 공식 문서 기준으로 비교합니다.",
+        "- {{link:notion-plus}} 및 {{link:notion-plus|노션 AI}}를 비교합니다."
+      ),
+      "utf8"
+    );
     assert.equal(await runApproveCommand(["--slug", "sample-post"], dir), 0);
     assert.equal(fs.existsSync(path.join(draftsDir, "sample-post.md")), false);
     assert.ok(fs.existsSync(path.join(dir, "src", "content", "posts", "sample-post.md")));
@@ -248,5 +255,7 @@ test("approve rejects invalid draft, approves valid draft, and share toggles ad 
     const activeSocial = fs.readFileSync(socialPath, "utf8");
     assert.ok(activeSocial.includes("#광고"));
     assert.ok(activeSocial.includes("제휴 링크 포함"));
+    assert.equal(activeSocial.includes("{{link:"), false);
+    assert.ok(activeSocial.includes("Notion"));
   });
 });

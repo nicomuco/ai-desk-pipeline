@@ -1,0 +1,46 @@
+---
+import { resolveLinkTarget } from "../../cli/lib/links-token.ts";
+import type { LinkItem } from "../../cli/lib/types.ts";
+
+interface Props {
+  linkIds: string[];
+  linkMap: Map<string, LinkItem>;
+}
+
+const { linkIds, linkMap } = Astro.props;
+
+const cards = [...new Set(linkIds)]
+  .map((id) => linkMap.get(id))
+  .filter((item): item is LinkItem => Boolean(item) && item!.status !== "paused")
+  .map((item) => ({
+    item,
+    resolved: resolveLinkTarget(item),
+  }));
+---
+
+{cards.length > 0 && (
+  <section class="affiliate-section" aria-label="관련 툴 및 장비 링크">
+    <h2>관련 툴 · 장비 바로가기</h2>
+    <div class="affiliate-grid">
+      {cards.map(({ item, resolved }) => (
+        <article class="affiliate-card">
+          <div>
+            <span class={resolved.isAffiliate ? "badge badge-affiliate" : "badge"}>
+              {resolved.isAffiliate ? "제휴 링크" : "공식 사이트"}
+            </span>
+            <h3>{item.name}</h3>
+            {item.price_note && <p>{item.price_note}</p>}
+          </div>
+          <a
+            class="cta-button"
+            href={resolved.href}
+            rel={resolved.rel}
+            target="_blank"
+          >
+            {resolved.isAffiliate ? "가격·혜택 확인하기" : "공식 페이지 보기"}
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

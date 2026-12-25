@@ -1,0 +1,69 @@
+---
+import "../styles/global.css";
+import { getSiteData, withBase } from "../lib/site.ts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const { site } = getSiteData();
+const {
+  title,
+  description = site.siteDescription,
+  canonicalPath = "",
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.siteTitle}` : site.siteTitle;
+const canonicalUrl = new URL(
+  withBase(canonicalPath, site.base),
+  site.siteUrl
+).toString();
+const rssUrl = withBase("rss.xml", site.base);
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={site.siteTitle} href={rssUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={withBase("", site.base)}>{site.siteTitle}</a>
+        <nav class="nav" aria-label="주요 메뉴">
+          {site.categories.map((cat) => (
+            <a href={withBase(`category/${cat.id}/`, site.base)}>{cat.label}</a>
+          ))}
+          <a href={withBase("about/", site.base)}>운영 정책</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} {site.siteTitle} · {site.author}</span>
+        <span>
+          <a href={withBase("about/", site.base)}>제휴 고지 및 편집 원칙</a> ·
+          <a href={rssUrl}>RSS</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

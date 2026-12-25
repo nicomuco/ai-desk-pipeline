@@ -27,11 +27,18 @@ function hasOriginRemote(root: string): boolean {
 }
 
 function defaultRunBuild(root: string): void {
-  const astroBin = path.join(root, "node_modules", "astro", "bin", "astro.mjs");
+  const astroBin = path.join(root, "node_modules", "astro", "astro.js");
   if (!fs.existsSync(astroBin)) {
     throw new Error("astro 실행 파일을 찾을 수 없습니다. npm install을 먼저 실행하세요.");
   }
-  execFileSync(process.execPath, [astroBin, "build"], { cwd: root, stdio: "inherit" });
+  execFileSync(process.execPath, [astroBin, "build"], {
+    cwd: root,
+    stdio: "inherit",
+    env: {
+      ...process.env,
+      ASTRO_TELEMETRY_DISABLED: "1",
+    },
+  });
 }
 
 function findApprovedPostSlugs(root: string): string[] {

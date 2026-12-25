@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { deriveDisclosure, extractLinkTokens } from "../../cli/lib/links-token.ts";
+import AffiliateCards from "../components/AffiliateCards.astro";
+import DisclosureBanner from "../components/DisclosureBanner.astro";
+import { formatDate, getSiteData, withBase } from "../lib/site.ts";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const { site, linkMap } = getSiteData();
+const categoryInfo = site.categories.find((c) => c.id === post.data.category);
+const bodyLinkIds = extractLinkTokens(post.body ?? "").map((t) => t.id);
+const allLinkIds = [...new Set([...post.data.links, ...bodyLinkIds])];
+const disclosure = deriveDisclosure(
+  allLinkIds,
+  linkMap,
+  post.data.disclosure_mode
+);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={`posts/${post.data.slug}/`}
+>
+  <article class="article-shell">
+    <header class="article-header">
+      <div class="post-meta">
+        <a class="badge" href={withBase(`category/${post.data.category}/`, site.base)}>
+          {categoryInfo?.label ?? post.data.category}
+        </a>
+        <span>발행 {formatDate(post.data.pubDate)}</span>
+        <span>· 수정 {formatDate(post.data.updatedDate)}</span>
+      </div>
+      <h1>{post.data.title}</h1>
+      <p class="article-desc">{post.data.description}</p>
+    </header>
+
+    <DisclosureBanner disclosure={disclosure} site={site} />
+
+    <div class="article-body">
+      <slot />
+    </div>
+
+    <AffiliateCards linkIds={post.data.links} linkMap={linkMap} />
+  </article>
+</BaseLayout>

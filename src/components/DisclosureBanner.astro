@@ -1,0 +1,17 @@
+---
+import type { DisclosureSummary, SiteConfig } from "../../cli/lib/types.ts";
+
+interface Props {
+  disclosure: DisclosureSummary;
+  site: SiteConfig;
+}
+
+const { disclosure, site } = Astro.props;
+---
+
+{disclosure.showBanner && (
+  <aside class="disclosure-banner" aria-label="제휴 마케팅 안내">
+    <p>{site.disclosureTexts.general}</p>
+    {disclosure.hasCoupang && <p>{site.disclosureTexts.coupang}</p>}
+  </aside>
+)}

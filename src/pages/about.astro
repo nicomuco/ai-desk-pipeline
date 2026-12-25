@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSiteData } from "../lib/site.ts";
+
+const { site } = getSiteData();
+---
+
+<BaseLayout
+  title="운영 정책 및 제휴 고지"
+  description={`${site.siteTitle}의 작성 원칙과 경제적 이해관계 표시 정책`}
+  canonicalPath="about/"
+>
+  <article class="article-shell">
+    <header class="article-header">
+      <h1>운영 정책 및 제휴 고지</h1>
+      <p class="article-desc">
+        {site.siteTitle}은(는) 공식 문서·릴리즈 노트·제품 사양표를 바탕으로 정보를 정리합니다.
+      </p>
+    </header>
+
+    <div class="article-body">
+      <h2>작성 원칙</h2>
+      <ul>
+        <li>모든 기능·요금제 설명은 각 서비스 및 제조사의 공식 공개 문서를 근거로 작성하며 확인일을 표기합니다.</li>
+        <li>실제로 검증하지 않은 개인 체험담이나 과장·보장성 표현은 발행 전 자동 품질 검사로 차단합니다.</li>
+        <li>가격·정책·할인 조건은 시점에 따라 달라질 수 있으므로 결제 전 공식 페이지에서 최종 확인하세요.</li>
+      </ul>
+
+      <h2>제휴 마케팅 고지</h2>
+      <p>{site.disclosureTexts.general}</p>
+      <p>{site.disclosureTexts.coupang}</p>
+      <p>
+        제휴 링크가 활성화된 문서에는 본문 상단에 별도 안내 배너가 표시되며, 외부 제휴 링크에는
+        <code>rel="sponsored noopener noreferrer"</code> 속성을 부여합니다.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

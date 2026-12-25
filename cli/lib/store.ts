@@ -116,7 +116,7 @@ const TopicItemSchema = z.object({
   summary: z.string(),
   source_urls: z.array(z.string()),
   link_ids: z.array(z.string()),
-  priority: z.number().int().min(1).default(1),
+  priority: z.number().int().min(1),
   slug: z.string(),
   created_at: z.string().min(1),
 });

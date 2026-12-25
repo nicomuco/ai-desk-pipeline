@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate, getSiteData, withBase } from "../lib/site.ts";
+
+const { site } = getSiteData();
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const categoryLabel = new Map(site.categories.map((c) => [c.id, c.label]));
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>{site.siteTitle}</h1>
+    <p>{site.siteDescription}</p>
+  </section>
+
+  {posts.length === 0 ? (
+    <p>아직 발행된 비교 글이 없습니다.</p>
+  ) : (
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li class="post-card">
+          <div class="post-meta">
+            <a class="badge" href={withBase(`category/${post.data.category}/`, site.base)}>
+              {categoryLabel.get(post.data.category) ?? post.data.category}
+            </a>
+            <span>{formatDate(post.data.pubDate)}</span>
+          </div>
+          <h2>
+            <a href={withBase(`posts/${post.data.slug}/`, site.base)}>{post.data.title}</a>
+          </h2>
+          <p>{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>
