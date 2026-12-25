@@ -124,12 +124,12 @@ links:
     name: Make
     category: saas
     provider: manual
-    status: pending_affiliate
-    affiliate_url: ""
+    status: active
+    affiliate_url: https://www.make.com/en/register?pc=nicomuco
     official_url: https://www.make.com/
     disclosure_type: saas
     price_note: 무료 플랜 제공 / 오퍼레이션 수 기반 유료 플랜은 공식 페이지 기준
-    commission_note: ""
+    commission_note: Make 자체 어필리에이트 (35%, 12개월 / Wise 정산)
     last_checked_at: 2026-12-25
   - id: logitech-mx-master-3s
     name: Logitech MX Master 3S

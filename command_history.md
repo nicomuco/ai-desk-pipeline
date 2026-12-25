@@ -67,3 +67,8 @@
 - **Command**: `git status -sb; git log -n 5 --oneline; git remote -v; git show --stat 1219dbe; git ls-remote origin refs/heads/main`
 - **Status**: Success
 - **Output/Note**: `origin/main`은 `46a052b`(마우스·USB-C 허브 글 2편 + 쿠팡 실링크 4건)까지 반영 완료. 로컬 `main`은 `1219dbe`(문서 커밋) 1건 ahead 상태. `dist-social/` 요약본 7건 존재 확인.
+
+### [2026-12-25 23:33:55] Make SaaS 제휴 링크 활성화 및 검증
+- **Command**: `npm run pipe -- share --all; npm run pipe -- check --target all; npm run build; npm test`
+- **Status**: Success
+- **Output/Note**: Make 가입 및 Wise 계정(`j12col@gmail.com`) 생성 후 발급된 제휴 링크(`https://www.make.com/en/register?pc=nicomuco`)를 `data/links.yaml`의 `make-official`에 `status: active`로 반영. `n8n-vs-zapier-vs-make` 포스트 상단 제휴 고지 배너·`rel="sponsored noopener noreferrer"`·하단 제휴 카드·`dist-social/` `[제휴 링크 포함]` 및 `#광고` 자동 전환 확인. 13페이지 빌드 및 테스트 31/31 통과.
