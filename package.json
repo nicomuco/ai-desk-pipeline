@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "pipe": "node --env-file-if-exists=.env --import tsx cli/index.ts",
+    "weekly": "node --env-file-if-exists=.env --import tsx cli/index.ts weekly --count 3",
     "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {

@@ -6,6 +6,7 @@ import { runLinksCommand } from "./commands/links.ts";
 import { runPostTelegramCommand } from "./commands/post-telegram.ts";
 import { runPublishCommand } from "./commands/publish.ts";
 import { runShareCommand } from "./commands/share.ts";
+import { runWeeklyCommand } from "./commands/weekly.ts";
 
 function printHelp(): void {
   console.log(`AI 데스크랩 CLI 파이프라인
@@ -16,6 +17,7 @@ function printHelp(): void {
   collect [--dry-run] [--limit N]                  RSS/Atom 피드 글감 수집 및 중복 제거
   links list | add | check                         제휴/공식 링크 레지스트리 관리·상태 점검
   draft --topic <id> [--provider hybrid|gemini]    프롬프트 번들 + 초안 골격 생성
+  weekly [--count 3] [--provider hybrid|gemini]    대기열 점검 + 글감 수집 + 주간 3편 초안 준비
   check [--target drafts|posts|all] [--slug <s>]   품질·고지문·링크·금지어 검증
   approve --slug <slug>                            검증 통과 초안 승인 이동 + 공유본 생성
   share --slug <slug> | --all                      텔레그램/X/스레드/블로그 공유 요약본 생성
@@ -43,6 +45,9 @@ async function main(): Promise<void> {
       break;
     case "draft":
       code = await runDraftCommand(rest);
+      break;
+    case "weekly":
+      code = await runWeeklyCommand(rest);
       break;
     case "check":
       code = await runCheckCommand(rest);

@@ -107,3 +107,8 @@
 - **Command**: ego-browser (`coupang-channel-register`)
 - **Status**: Success
 - **Output/Note**: 본인인증 완료 후 내 정보 관리 웹사이트 목록에 `https://t.me/aidesklab_kr` 추가 (`https://nicomuco.github.io/ai-desk-pipeline/` + `https://t.me/aidesklab_kr` 2건 확인) 및 `저장` 클릭, 작업 공간 종료. *(저장 후 확인 모달 텍스트가 비어 반환되어 추후 재접속 시 반영 여부 1회 확인 권장.)*
+
+### [2026-12-26 00:50:50] 주간 3편 배치 명령어 · ASCII 배치 파일 · 루틴 가이드 추가
+- **Command**: `npm run pipe -- weekly --dry-run; npx tsc --noEmit; npm test; git push origin main`
+- **Status**: Success
+- **Output/Note**: `cli/commands/weekly.ts`, `package.json` (`npm run weekly`), `run-weekly-batch.bat`, `run-publish-approved.bat`(순수 ASCII + CRLF, nonAscii=0, bareLf=False, hasChcp=False 검증), `WEEKLY_ROUTINE.md`, `tests/weekly.test.ts` 추가. 타입 오류 0건, 테스트 37/37 통과.
