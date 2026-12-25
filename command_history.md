@@ -42,3 +42,8 @@
 - **Command**: `npm run pipe -- links add ...; npm run pipe -- draft ...; npm run pipe -- approve ...; npm run pipe -- check --target all; npm run build`
 - **Status**: Success
 - **Output/Note**: `n8n-vs-zapier-vs-make`, `github-pages-vs-cloudflare-pages` 승인·요약본 생성·전체 검사 통과·11페이지 빌드 완료. `collect --limit 5 --dry-run` 라이브 RSS 수집도 정상 동작 확인(OpenAI/GitHub 피드에서 5건 추출).
+
+### [2026-12-25 22:49:20] 쿠팡 파트너스 실링크 2건 활성화 및 자동 고지 전환
+- **Command**: `npm run pipe -- share --all; npm run pipe -- check --target all; npm run build`
+- **Status**: Success
+- **Output/Note**: `keychron-q1`(`https://link.coupang.com/a/jLVstNfY7g`), `logitech-mx-keys`(`https://link.coupang.com/a/jLVzBllmHA`) `status: active` 전환. `keychron-q1-vs-mx-keys-s` 포스트 상단 제휴 고지 배너·쿠팡 공식 문구·`rel="sponsored noopener noreferrer"`·하단 제휴 카드·`dist-social/` `#광고` 표기 자동 반영 완료.

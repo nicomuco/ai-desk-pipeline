@@ -58,23 +58,23 @@ links:
     name: Keychron Q1 Series
     category: hardware
     provider: coupang
-    status: pending_affiliate
-    affiliate_url: ""
+    status: active
+    affiliate_url: https://link.coupang.com/a/jLVstNfY7g
     official_url: https://www.keychron.com/
     disclosure_type: coupang
     price_note: 국내외 유통가 및 옵션별 가격 변동 가능
-    commission_note: ""
+    commission_note: 쿠팡 파트너스 (최종 승인 전)
     last_checked_at: 2026-12-25
   - id: logitech-mx-keys
     name: Logitech MX Keys S
     category: hardware
     provider: coupang
-    status: pending_affiliate
-    affiliate_url: ""
+    status: active
+    affiliate_url: https://link.coupang.com/a/jLVzBllmHA
     official_url: https://www.logitech.com/
     disclosure_type: coupang
     price_note: 국내 정발가·할인 행사에 따라 변동 가능
-    commission_note: ""
+    commission_note: 쿠팡 파트너스 (최종 승인 전)
     last_checked_at: 2026-12-25
   - id: n8n-official
     name: n8n

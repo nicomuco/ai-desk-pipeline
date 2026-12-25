@@ -47,8 +47,8 @@ disclosure_mode: auto
 - 로우프로파일 키보드는 스위치 교체 등 하드웨어 커스터마이징 폭이 좁습니다.
 
 ### 이런 분께 추천
-- **장시간 타이핑과 키보드 커스터마이징을 즐기는 재택 개발자·작가**: {{link:keychron-q1|Keychron 공식 페이지 보기}}
-- **사무실·카페·노트북+태블릿 멀티 전환이 잦은 직장인**: {{link:logitech-mx-keys|Logitech 공식 페이지 보기}}
+- **장시간 타이핑과 키보드 커스터마이징을 즐기는 재택 개발자·작가**: {{link:keychron-q1|Keychron Q1 가격·옵션 확인하기}}
+- **사무실·카페·노트북+태블릿 멀티 전환이 잦은 직장인**: {{link:logitech-mx-keys|Logitech MX Keys S 가격·옵션 확인하기}}
 
 ## 출처 및 확인일
 
