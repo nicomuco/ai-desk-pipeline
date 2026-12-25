@@ -19,3 +19,8 @@
 - **Command**: `npm test; npx tsc --noEmit; npm run pipe -- check --target all; npm run build`
 - **Status**: Success
 - **Output/Note**: 31/31 테스트 통과, 타입 오류 0건, 정적 빌드 9페이지 + `rss.xml`(`base` 경로 반영) + `sitemap-index.xml` 정상 생성. `gray-matter` 전역 캐시 버그 제거(`yaml` 직접 파싱으로 교체) 포함.
+
+### [2026-12-25 18:18:00] site.yaml 배포 URL 반영 및 재빌드
+- **Command**: `npm run pipe -- share --all; npm run pipe -- check --target all; npm run build`
+- **Status**: Success
+- **Output/Note**: `siteUrl: "https://nicomuco.github.io"`, `base: ""` 적용 후 `dist-social/` 3건 및 `dist/` 9페이지(`rss.xml`, `sitemap-index.xml`) 재빌드 검증 완료.
