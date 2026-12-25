@@ -1,78 +1,133 @@
 links:
   - id: notion-plus
-    name: "Notion"
+    name: Notion
     category: saas
     provider: manual
     status: pending_affiliate
     affiliate_url: ""
-    official_url: "https://www.notion.com/product/ai"
+    official_url: https://www.notion.com/product/ai
     disclosure_type: saas
-    price_note: "무료 플랜 제공 / 유료 요금제 및 AI 애드온은 공식 요금 페이지 기준"
+    price_note: 무료 플랜 제공 / 유료 요금제 및 AI 애드온은 공식 요금 페이지 기준
     commission_note: ""
-    last_checked_at: "2026-12-25"
+    last_checked_at: 2026-12-25
   - id: obsidian-sync
-    name: "Obsidian"
+    name: Obsidian
     category: saas
     provider: manual
     status: pending_affiliate
     affiliate_url: ""
-    official_url: "https://obsidian.md/"
+    official_url: https://obsidian.md/
     disclosure_type: none
-    price_note: "개인용 로컬 앱 무료 / Sync·Publish 별도 유료 옵션"
+    price_note: 개인용 로컬 앱 무료 / Sync·Publish 별도 유료 옵션
     commission_note: ""
-    last_checked_at: "2026-12-25"
+    last_checked_at: 2026-12-25
   - id: cursor-pro
-    name: "Cursor"
+    name: Cursor
     category: saas
     provider: manual
     status: pending_affiliate
     affiliate_url: ""
-    official_url: "https://www.cursor.com/"
+    official_url: https://www.cursor.com/
     disclosure_type: saas
-    price_note: "Hobby 무료 티어 및 유료 구독 플랜은 공식 페이지 기준"
+    price_note: Hobby 무료 티어 및 유료 구독 플랜은 공식 페이지 기준
     commission_note: ""
-    last_checked_at: "2026-12-25"
+    last_checked_at: 2026-12-25
   - id: vscode-official
-    name: "Visual Studio Code"
+    name: Visual Studio Code
     category: saas
     provider: manual
     status: pending_affiliate
     affiliate_url: ""
-    official_url: "https://code.visualstudio.com/"
+    official_url: https://code.visualstudio.com/
     disclosure_type: none
-    price_note: "무료 오픈소스 기반 코드 에디터"
+    price_note: 무료 오픈소스 기반 코드 에디터
     commission_note: ""
-    last_checked_at: "2026-12-25"
+    last_checked_at: 2026-12-25
   - id: perplexity-pro
-    name: "Perplexity"
+    name: Perplexity
     category: saas
     provider: manual
     status: pending_affiliate
     affiliate_url: ""
-    official_url: "https://www.perplexity.ai/"
+    official_url: https://www.perplexity.ai/
     disclosure_type: saas
-    price_note: "기본 검색 무료 / Pro 플랜 별도 유료"
+    price_note: 기본 검색 무료 / Pro 플랜 별도 유료
     commission_note: ""
-    last_checked_at: "2026-12-25"
+    last_checked_at: 2026-12-25
   - id: keychron-q1
-    name: "Keychron Q1 Series"
+    name: Keychron Q1 Series
     category: hardware
     provider: coupang
     status: pending_affiliate
     affiliate_url: ""
-    official_url: "https://www.keychron.com/"
+    official_url: https://www.keychron.com/
     disclosure_type: coupang
-    price_note: "국내외 유통가 및 옵션별 가격 변동 가능"
+    price_note: 국내외 유통가 및 옵션별 가격 변동 가능
     commission_note: ""
-    last_checked_at: "2026-12-25"
+    last_checked_at: 2026-12-25
   - id: logitech-mx-keys
-    name: "Logitech MX Keys S"
+    name: Logitech MX Keys S
     category: hardware
     provider: coupang
     status: pending_affiliate
     affiliate_url: ""
-    official_url: "https://www.logitech.com/"
+    official_url: https://www.logitech.com/
     disclosure_type: coupang
-    price_note: "국내 정발가·할인 행사에 따라 변동 가능"
+    price_note: 국내 정발가·할인 행사에 따라 변동 가능
     commission_note: ""
-    last_checked_at: "2026-12-25"
+    last_checked_at: 2026-12-25
+  - id: n8n-official
+    name: n8n
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: https://n8n.io/
+    disclosure_type: saas
+    price_note: 셀프호스팅 무료 / 클라우드 유료 플랜은 공식 페이지 기준
+    commission_note: ""
+    last_checked_at: 2026-12-25
+  - id: zapier-official
+    name: Zapier
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: https://zapier.com/
+    disclosure_type: saas
+    price_note: 무료 플랜 제공 / 작업 수 기반 유료 구독은 공식 페이지 기준
+    commission_note: ""
+    last_checked_at: 2026-12-25
+  - id: github-pages-official
+    name: GitHub Pages
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: https://pages.github.com/
+    disclosure_type: none
+    price_note: 공개 저장소 기준 무료 정적 호스팅
+    commission_note: ""
+    last_checked_at: 2026-12-25
+  - id: cloudflare-pages-official
+    name: Cloudflare Pages
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: https://pages.cloudflare.com/
+    disclosure_type: none
+    price_note: 무료 티어 제공 / 빌드·트래픽 한도는 공식 문서 기준
+    commission_note: ""
+    last_checked_at: 2026-12-25
+  - id: make-official
+    name: Make
+    category: saas
+    provider: manual
+    status: pending_affiliate
+    affiliate_url: ""
+    official_url: https://www.make.com/
+    disclosure_type: saas
+    price_note: 무료 플랜 제공 / 오퍼레이션 수 기반 유료 플랜은 공식 페이지 기준
+    commission_note: ""
+    last_checked_at: 2026-12-25

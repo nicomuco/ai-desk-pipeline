@@ -29,3 +29,16 @@
 - **Command**: `npm run pipe -- share --all; npm run pipe -- check --target all; npm run build`
 - **Status**: Success
 - **Output/Note**: `siteUrl: "https://nicomuco.github.io"`, `base: "/ai-desk-pipeline"` 적용 및 `dist-social/` 3건·`dist/` 9페이지 재빌드 검증 완료.
+
+### [2026-12-25 22:35:00] 검색엔진 등록(Google · Naver) 완료
+- **Command**: ego-browser (`ai-desk-search-setup`)
+- **Status**: Success
+- **Output/Note**:
+  - Google Search Console: `https://nicomuco.github.io/ai-desk-pipeline/` 소유권 확인 및 `sitemap-index.xml` 제출 완료 (`googleb16a7f0bccd9e947.html`).
+  - GitHub `nicomuco/nicomuco.github.io`: `naver8d0d943f07038071769243da0cc28bab.html` 및 `.nojekyll` 추가, Pages 소스를 `Deploy from a branch (main / root)`로 전환해 HTTP 200 배포 확인.
+  - 네이버 서치어드바이저: `https://nicomuco.github.io` 소유확인 완료, 사이트맵(`/ai-desk-pipeline/sitemap-index.xml`, `26.12.25 22:27:50`) 및 RSS(`https://nicomuco.github.io/ai-desk-pipeline/rss.xml`, `26.12.25 22:34:34`) 제출 완료.
+
+### [2026-12-25 22:36:40] 자동화 워크플로우 글 2편 추가 및 빌드 검증
+- **Command**: `npm run pipe -- links add ...; npm run pipe -- draft ...; npm run pipe -- approve ...; npm run pipe -- check --target all; npm run build`
+- **Status**: Success
+- **Output/Note**: `n8n-vs-zapier-vs-make`, `github-pages-vs-cloudflare-pages` 승인·요약본 생성·전체 검사 통과·11페이지 빌드 완료. `collect --limit 5 --dry-run` 라이브 RSS 수집도 정상 동작 확인(OpenAI/GitHub 피드에서 5건 추출).

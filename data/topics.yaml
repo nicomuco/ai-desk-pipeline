@@ -56,3 +56,43 @@ topics:
     priority: 2
     slug: keychron-q1-vs-mx-keys-s
     created_at: 2026-12-25T15:40:00+09:00
+  - id: topic-20261225-004
+    status: approved
+    title: "업무 자동화 툴 비교: n8n vs Zapier vs Make 선택 기준"
+    category: workflow
+    keywords:
+      - 업무 자동화
+      - n8n
+      - Zapier
+      - Make
+    summary: 셀프호스팅·코드 확장이 강점인 n8n, 진입 장벽이 낮은 Zapier, 시각적 분기 흐름이 강점인 Make를 공식 문서 기준으로 비교합니다.
+    source_urls:
+      - https://n8n.io/
+      - https://zapier.com/
+      - https://www.make.com/
+    link_ids:
+      - n8n-official
+      - zapier-official
+      - make-official
+    priority: 1
+    slug: n8n-vs-zapier-vs-make
+    created_at: 2026-12-25T22:36:00+09:00
+  - id: topic-20261225-005
+    status: approved
+    title: "무료 정적 사이트 배포 비교: GitHub Pages vs Cloudflare Pages"
+    category: workflow
+    keywords:
+      - 정적 사이트
+      - GitHub Pages
+      - Cloudflare Pages
+      - 배포 자동화
+    summary: Git 저장소와 바로 연동되는 무료 정적 호스팅 GitHub Pages와 글로벌 CDN·프리뷰 기능을 제공하는 Cloudflare Pages의 차이를 정리합니다.
+    source_urls:
+      - https://pages.github.com/
+      - https://pages.cloudflare.com/
+    link_ids:
+      - github-pages-official
+      - cloudflare-pages-official
+    priority: 1
+    slug: github-pages-vs-cloudflare-pages
+    created_at: 2026-12-25T22:36:00+09:00
