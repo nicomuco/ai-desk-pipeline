@@ -3,6 +3,7 @@ import { runCheckCommand } from "./commands/check.ts";
 import { runCollectCommand } from "./commands/collect.ts";
 import { runDraftCommand } from "./commands/draft.ts";
 import { runLinksCommand } from "./commands/links.ts";
+import { runOgCommand } from "./commands/og.ts";
 import { runPostTelegramCommand } from "./commands/post-telegram.ts";
 import { runPublishCommand } from "./commands/publish.ts";
 import { runShareCommand } from "./commands/share.ts";
@@ -21,7 +22,8 @@ function printHelp(): void {
   check [--target drafts|posts|all] [--slug <s>]   품질·고지문·링크·금지어 검증
   approve --slug <slug>                            검증 통과 초안 승인 이동 + 공유본 생성
   share --slug <slug> | --all                      텔레그램/X/스레드/블로그 공유 요약본 생성
-  post-telegram [--dry-run] [--status] [--slug]    텔레그램 채널 자동 게시 및 중복 방지 기록
+  og [--slug <slug>]                               포스트별 1200x630 OG 대표 카드 PNG 생성
+  post-telegram [--dry-run] [--status] [--slug]    텔레그램 채널 자동 게시(사진·HTML·버튼)
   publish [--dry-run] [--message "..."]            검증·빌드·선별 스테이징 후 origin push
 `);
 }
@@ -57,6 +59,9 @@ async function main(): Promise<void> {
       break;
     case "share":
       code = await runShareCommand(rest);
+      break;
+    case "og":
+      code = await runOgCommand(rest);
       break;
     case "post-telegram":
       code = await runPostTelegramCommand(rest);

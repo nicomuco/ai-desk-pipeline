@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import {
+  buildTelegramRichPayload,
   collectSocialQueue,
   extractTelegramMessage,
   runPostTelegramCommand,
@@ -46,6 +47,24 @@ test("extractTelegramMessage extracts only telegram section including CRLF files
   const md = "# 제목\r\n\r\n## 텔레그램용\r\n첫 줄\r\n둘째 줄\r\n\r\n## X / 스레드용\r\n제외\r\n";
   assert.equal(extractTelegramMessage(md), "첫 줄\n둘째 줄");
   assert.equal(extractTelegramMessage("# 제목\n\n## X / 스레드용\n없음"), null);
+});
+
+test("buildTelegramRichPayload escapes HTML, formats bullets, and extracts CTA URL", () => {
+  const plain = `[제휴 링크 포함] A < B & C 비교
+
+- 포인트 1
+- 포인트 2
+
+전체 비교 보기: https://nicomuco.github.io/ai-desk-pipeline/posts/sample/
+
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`;
+  const rich = buildTelegramRichPayload(plain);
+  assert.equal(rich.postUrl, "https://nicomuco.github.io/ai-desk-pipeline/posts/sample/");
+  assert.ok(rich.html.startsWith("<b>[제휴 링크 포함] A &lt; B &amp; C 비교</b>"));
+  assert.ok(rich.html.includes("• 포인트 1"));
+  assert.equal(rich.html.includes("전체 비교 보기:"), false);
+  assert.ok(rich.html.includes("<i>이 포스팅은 쿠팡 파트너스 활동의 일환으로"));
+  assert.ok(rich.buttonLabel.includes("가격/혜택"));
 });
 
 test("collectSocialQueue follows INDEX.md order first and appends unlisted summaries", async () => {

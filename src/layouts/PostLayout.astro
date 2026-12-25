@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { deriveDisclosure, extractLinkTokens } from "../../cli/lib/links-token.ts";
+import { deriveDisclosure, extractLinkTokens, resolveLinkTarget } from "../../cli/lib/links-token.ts";
 import AffiliateCards from "../components/AffiliateCards.astro";
 import DisclosureBanner from "../components/DisclosureBanner.astro";
 import { formatDate, getSiteData, withBase } from "../lib/site.ts";
@@ -20,12 +20,28 @@ const disclosure = deriveDisclosure(
   linkMap,
   post.data.disclosure_mode
 );
+const ogImagePath = `og/${post.data.slug}.png`;
+
+const quickLinks = allLinkIds
+  .map((id) => {
+    const item = linkMap.get(id);
+    if (!item || item.status === "paused") return null;
+    try {
+      const target = resolveLinkTarget(item);
+      return { item, target };
+    } catch {
+      return null;
+    }
+  })
+  .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+  .slice(0, 4);
 ---
 
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
   canonicalPath={`posts/${post.data.slug}/`}
+  ogImage={ogImagePath}
 >
   <article class="article-shell">
     <header class="article-header">
@@ -38,9 +54,40 @@ const disclosure = deriveDisclosure(
       </div>
       <h1>{post.data.title}</h1>
       <p class="article-desc">{post.data.description}</p>
+      <div class="article-hero-media">
+        <img
+          src={withBase(ogImagePath, site.base)}
+          alt={`${post.data.title} 비교 요약 카드`}
+          width="1200"
+          height="630"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
     </header>
 
     <DisclosureBanner disclosure={disclosure} site={site} />
+
+    {quickLinks.length > 0 && (
+      <section class="quick-cta-box" aria-label="한눈에 바로가기">
+        <div class="quick-cta-title">한눈에 바로가기</div>
+        <div class="quick-cta-grid">
+          {quickLinks.map(({ item, target }) => (
+            <a
+              class={`quick-cta-btn ${target.isAffiliate ? "quick-cta-btn-affiliate" : ""}`}
+              href={target.href}
+              rel={target.rel}
+              target="_blank"
+            >
+              <span class="quick-cta-label">{item.name}</span>
+              <span class="quick-cta-action">
+                {target.isAffiliate ? "가격·혜택 보기 →" : "공식 페이지 →"}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     <div class="article-body">
       <slot />

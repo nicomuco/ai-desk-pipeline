@@ -21,17 +21,29 @@ const categoryLabel = new Map(site.categories.map((c) => [c.id, c.label]));
   ) : (
     <ul class="post-list">
       {posts.map((post) => (
-        <li class="post-card">
-          <div class="post-meta">
-            <a class="badge" href={withBase(`category/${post.data.category}/`, site.base)}>
-              {categoryLabel.get(post.data.category) ?? post.data.category}
-            </a>
-            <span>{formatDate(post.data.pubDate)}</span>
+        <li class="post-card post-card-with-thumb">
+          <a class="post-thumb" href={withBase(`posts/${post.data.slug}/`, site.base)} aria-label={post.data.title}>
+            <img
+              src={withBase(`og/${post.data.slug}.png`, site.base)}
+              alt={`${post.data.title} 썸네일`}
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <a class="badge" href={withBase(`category/${post.data.category}/`, site.base)}>
+                {categoryLabel.get(post.data.category) ?? post.data.category}
+              </a>
+              <span>{formatDate(post.data.pubDate)}</span>
+            </div>
+            <h2>
+              <a href={withBase(`posts/${post.data.slug}/`, site.base)}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.description}</p>
           </div>
-          <h2>
-            <a href={withBase(`posts/${post.data.slug}/`, site.base)}>{post.data.title}</a>
-          </h2>
-          <p>{post.data.description}</p>
         </li>
       ))}
     </ul>

@@ -6,6 +6,7 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  ogImage?: string;
 }
 
 const { site } = getSiteData();
@@ -13,6 +14,7 @@ const {
   title,
   description = site.siteDescription,
   canonicalPath = "",
+  ogImage,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.siteTitle}` : site.siteTitle;
@@ -20,6 +22,9 @@ const canonicalUrl = new URL(
   withBase(canonicalPath, site.base),
   site.siteUrl
 ).toString();
+const ogImageUrl = ogImage
+  ? new URL(withBase(ogImage, site.base), site.siteUrl).toString()
+  : null;
 const rssUrl = withBase("rss.xml", site.base);
 ---
 
@@ -37,9 +42,17 @@ const rssUrl = withBase("rss.xml", site.base);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="ko_KR" />
-    <meta name="twitter:card" content="summary" />
+    {ogImageUrl && (
+      <>
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+    <meta name="twitter:card" content={ogImageUrl ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
   </head>
   <body>
     <header class="site-header">

@@ -13,7 +13,68 @@ export type TelegramSender = (params: {
   token: string;
   chatId: string;
   text: string;
+  html?: string;
+  postUrl?: string;
+  photoPath?: string;
 }) => Promise<TelegramSendResult>;
+
+function escapeTelegramHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+/** 텔레그램 평문 요약본에서 원문 URL과 구조화된 HTML 본문, 인라인 CTA 버튼용 URL을 생성한다. */
+export function buildTelegramRichPayload(plainText: string): {
+  html: string;
+  postUrl?: string;
+  buttonLabel: string;
+} {
+  const urlMatch = plainText.match(/https?:\/\/[^\s)]+/);
+  const postUrl = urlMatch?.[0];
+  const lines = plainText.replace(/\r\n/g, "\n").split("\n");
+  const isCoupang = plainText.includes("쿠팡 파트너스");
+  const isAffiliate = plainText.includes("[제휴 링크 포함]") || isCoupang;
+
+  const formatted: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i].trim();
+    if (!raw) {
+      if (formatted.length > 0 && formatted[formatted.length - 1] !== "") {
+        formatted.push("");
+      }
+      continue;
+    }
+    if (i === 0) {
+      formatted.push(`<b>${escapeTelegramHtml(raw)}</b>`);
+      continue;
+    }
+    if (raw.startsWith("전체 비교 보기:") && postUrl) {
+      continue; // 인라인 CTA 버튼으로 대체해 깔끔하게 유지
+    }
+    if (raw.startsWith("- ")) {
+      formatted.push(`• ${escapeTelegramHtml(raw.slice(2).trim())}`);
+      continue;
+    }
+    if (raw.includes("쿠팡 파트너스")) {
+      formatted.push(`<i>${escapeTelegramHtml(raw)}</i>`);
+      continue;
+    }
+    formatted.push(escapeTelegramHtml(raw));
+  }
+
+  while (formatted[formatted.length - 1] === "") {
+    formatted.pop();
+  }
+
+  const buttonLabel = isAffiliate ? "📊 비교표 · 가격/혜택 보기" : "📖 전체 비교표 보기";
+  return {
+    html: formatted.join("\n"),
+    ...(postUrl ? { postUrl } : {}),
+    buttonLabel,
+  };
+}
 
 /** dist-social/<slug>.md에서 "## 텔레그램용" 본문만 정확히 추출한다. */
 export function extractTelegramMessage(markdown: string): string | null {
@@ -67,25 +128,63 @@ export async function defaultTelegramSender({
   token,
   chatId,
   text,
+  html,
+  postUrl,
+  photoPath,
 }: {
   token: string;
   chatId: string;
   text: string;
+  html?: string;
+  postUrl?: string;
+  photoPath?: string;
 }): Promise<TelegramSendResult> {
-  const endpoint = `https://api.telegram.org/bot${token}/sendMessage`;
+  const rich = buildTelegramRichPayload(text);
+  const effectiveHtml = html ?? rich.html;
+  const effectiveUrl = postUrl ?? rich.postUrl;
+  const replyMarkup = effectiveUrl
+    ? {
+        inline_keyboard: [[{ text: rich.buttonLabel, url: effectiveUrl }]],
+      }
+    : undefined;
+
+  const canSendPhoto =
+    Boolean(photoPath && fs.existsSync(photoPath)) && effectiveHtml.length <= 1020;
+
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
+  const timer = setTimeout(() => controller.abort(), 20000);
   try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        disable_web_page_preview: false,
-      }),
-    });
+    let res: Response;
+    if (canSendPhoto && photoPath) {
+      const form = new FormData();
+      const imageBytes = fs.readFileSync(photoPath);
+      form.append("chat_id", chatId);
+      form.append("photo", new Blob([imageBytes], { type: "image/png" }), path.basename(photoPath));
+      form.append("caption", effectiveHtml);
+      form.append("parse_mode", "HTML");
+      if (replyMarkup) {
+        form.append("reply_markup", JSON.stringify(replyMarkup));
+      }
+      res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+        method: "POST",
+        signal: controller.signal,
+        body: form,
+      });
+    } else {
+      res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: effectiveHtml,
+          parse_mode: "HTML",
+          disable_web_page_preview: false,
+          ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
+        }),
+      });
+    }
+
     const payload = (await res.json().catch(() => ({}))) as {
       ok?: boolean;
       description?: string;
@@ -183,11 +282,19 @@ export async function runPostTelegramCommand(
     return 1;
   }
 
+  const rich = buildTelegramRichPayload(message);
+  const candidatePhoto = path.join(projectRoot, "public", "og", `${targetSlug}.png`);
+  const photoPath = fs.existsSync(candidatePhoto) ? candidatePhoto : undefined;
+
   if (dryRun) {
     console.log(`[dry-run] 게시 예정 슬러그: ${targetSlug}`);
-    console.log("--- 전송 메시지 미리보기 ---");
-    console.log(message);
-    console.log("----------------------------");
+    console.log(`- 전송 방식: ${photoPath ? `sendPhoto (${path.relative(projectRoot, photoPath)})` : "sendMessage"}`);
+    if (rich.postUrl) {
+      console.log(`- 인라인 버튼: [${rich.buttonLabel}] -> ${rich.postUrl}`);
+    }
+    console.log("--- 전송 메시지 미리보기 (HTML) ---");
+    console.log(rich.html);
+    console.log("-----------------------------------");
     return 0;
   }
 
@@ -202,7 +309,14 @@ export async function runPostTelegramCommand(
   }
 
   const sender = options.sender ?? defaultTelegramSender;
-  const result = await sender({ token, chatId, text: message });
+  const result = await sender({
+    token,
+    chatId,
+    text: message,
+    html: rich.html,
+    postUrl: rich.postUrl,
+    photoPath,
+  });
   if (!result.ok) {
     console.error(`텔레그램 전송 실패 (${targetSlug}): ${result.error ?? "알 수 없는 오류"}`);
     return 1;

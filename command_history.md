@@ -112,3 +112,23 @@
 - **Command**: `npm run pipe -- weekly --dry-run; npx tsc --noEmit; npm test; git push origin main`
 - **Status**: Success
 - **Output/Note**: `cli/commands/weekly.ts`, `package.json` (`npm run weekly`), `run-weekly-batch.bat`, `run-publish-approved.bat`(순수 ASCII + CRLF, nonAscii=0, bareLf=False, hasChcp=False 검증), `WEEKLY_ROUTINE.md`, `tests/weekly.test.ts` 추가. 타입 오류 0건, 테스트 37/37 통과.
+
+### [2026-12-26 00:53:05] 정기 스케줄(/schedule) 등록
+- **Command**: `schedule (CronExpression: "0 10 * * 1,4", IsDaemon: true)`
+- **Status**: Success
+- **Output/Note**: 매주 월·목 오전 10:00 (KST) `git pull` → 텔레그램 대기열·링크 점검 → 수익형 글 3편 작성·검증·승인 → `share --all`·`check`·`build`·`test` → 커밋·Push 자동 루틴 등록 완료.
+
+### [2026-12-26 00:55:20] 정기 스케줄 시간 변경 (짝수일 오후 1시)
+- **Command**: `manage_task kill (task-653); schedule (CronExpression: "0 13 2-30/2 * *", IsDaemon: true)`
+- **Status**: Success
+- **Output/Note**: 기존 `0 10 * * 1,4` 취소 후 매월 짝수일(2,4,6,...,30일) 오후 1:00 (KST) 자동 실행 스케줄(`task-662`)로 교체 완료.
+
+### [2026-12-26 00:56:45] 스케줄 한 줄 로그 파일 생성 및 스케줄 연동
+- **Command**: `write_file schedule_history.log; manage_task kill (task-662); schedule (CronExpression: "0 13 2-30/2 * *", IsDaemon: true)`
+- **Status**: Success
+- **Output/Note**: `D:\AI-project\EGO_works\자동수익활동\schedule_history.log` 생성 및 짝수일 오후 1:00 스케줄(`task-670`) 실행 결과 1줄 자동 Append 규칙 추가 완료.
+
+### [2026-12-26 01:03:00] 자동 OG 대표 카드 · 상단 Quick CTA · 텔레그램 사진+HTML+인라인 버튼 구축
+- **Command**: `npm install @resvg/resvg-js; npm run build; npm run pipe -- post-telegram --dry-run; npx tsc --noEmit; npm test; git push origin main`
+- **Status**: Success
+- **Output/Note**: `cli/commands/og.ts` + `NanumGothic` OFL 폰트로 포스트별 1200x630 PNG 9장 자동 생성(`prebuild` 연결), `BaseLayout`/`PostLayout`/`index.astro` OG 메타·대표 이미지·상단 Quick CTA·홈 썸네일 반영, `post-telegram.ts`를 `sendPhoto` + `parse_mode: HTML` + 인라인 CTA 버튼으로 업그레이드. 이미지 3종 시각 검증 통과, 타입 오류 0건, 테스트 38/38 통과.
