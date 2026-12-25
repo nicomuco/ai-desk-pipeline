@@ -1,7 +1,7 @@
 siteTitle: "AI 데스크랩"
 siteDescription: "AI·업무 생산성 툴과 재택 작업 환경을 공식 문서 기준으로 비교·정리하는 큐레이션 노트"
 siteUrl: "https://nicomuco.github.io"
-base: ""
+base: "/ai-desk-pipeline"
 author: "AI 데스크랩 편집팀"
 locale: "ko-KR"
 

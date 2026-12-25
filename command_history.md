@@ -24,3 +24,8 @@
 - **Command**: `npm run pipe -- share --all; npm run pipe -- check --target all; npm run build`
 - **Status**: Success
 - **Output/Note**: `siteUrl: "https://nicomuco.github.io"`, `base: ""` 적용 후 `dist-social/` 3건 및 `dist/` 9페이지(`rss.xml`, `sitemap-index.xml`) 재빌드 검증 완료.
+
+### [2026-12-25 18:21:05] site.yaml 하위 경로(/ai-desk-pipeline) 설정 및 재빌드
+- **Command**: `npm run pipe -- share --all; npm run pipe -- check --target all; npm run build`
+- **Status**: Success
+- **Output/Note**: `siteUrl: "https://nicomuco.github.io"`, `base: "/ai-desk-pipeline"` 적용 및 `dist-social/` 3건·`dist/` 9페이지 재빌드 검증 완료.
