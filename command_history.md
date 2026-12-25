@@ -52,3 +52,13 @@
 - **Command**: `ego-browser (ai-desk-coupang-gear-2); npm run pipe -- links add ...; npm run pipe -- draft ...; npm run pipe -- approve ...; npm run build`
 - **Status**: Success
 - **Output/Note**: `logitech-mx-master-3s-vs-lift`, `anker-8in1-vs-codeway-12in1-hub` 승인 완료 (광고표기=true, 쿠팡 공식 문구 자동 반영). 정적 빌드 총 13페이지, `check --target all` 통과.
+
+### [2026-12-25 22:58:20] 쿠팡 파트너스 최종 승인용 활동 스크린샷 등록 완료
+- **Command**: ego-browser (`ai-desk-coupang-proof`)
+- **Status**: Success
+- **Output/Note**: 최신 라이브 페이지(`https://nicomuco.github.io/ai-desk-pipeline/posts/keychron-q1-vs-mx-keys-s/`) 전체 캡처(`coupang-proof-v2.png`, 쿠팡 공식 문구 배너·제휴 링크 카드 포함)를 쿠팡 파트너스 **내 정보 관리**에 업로드하고 **`내 정보 변경 완료`** 확인.
+
+### [2026-12-25 23:00:30] 로컬 Antigravity CLI 작업 디렉터리 이관
+- **Command**: `robocopy ... "D:\AI-project\EGO_works\자동수익활동\ai-desk-pipeline" /E`
+- **Status**: Success
+- **Output/Note**: 전체 저장소(`.git`, `docs`, `src`, `cli`, `data`, `dist-social`, `public`, `node_modules`, `command_history.md`) 및 세션 로그·증빙 캡처(`session_logs\`) 이관 완료.
