@@ -3,7 +3,7 @@ title: "업무 자동화 툴 비교: n8n vs Zapier vs Make 선택 기준"
 description: 셀프호스팅·코드 확장이 강점인 n8n, 진입 장벽이 낮은 Zapier, 시각적 분기 흐름이 강점인 Make를 공식 문서 기준으로 비교합니다.
 slug: n8n-vs-zapier-vs-make
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-28
 category: workflow
 tags:
   - 업무 자동화
@@ -18,7 +18,7 @@ links:
   - n8n-official
   - zapier-official
   - make-official
-status: approved
+status: published
 disclosure_mode: auto
 ---
 

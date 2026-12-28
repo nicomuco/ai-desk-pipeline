@@ -3,7 +3,7 @@ title: "재택근무 데스크 셋업 체크리스트: 키보드·마우스·USB
 description: 노트북 기반 재택·하이브리드 환경에서 키보드, 마우스, USB-C 멀티허브를 예산과 업무 유형별로 어떻게 조합하면 좋은지 정리합니다.
 slug: remote-desk-setup-checklist
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-28
 category: desk-gear
 tags:
   - 재택근무
@@ -21,7 +21,7 @@ links:
   - logitech-lift
   - anker-usbc-hub
   - codeway-usbc-hub
-status: approved
+status: published
 disclosure_mode: auto
 ---
 

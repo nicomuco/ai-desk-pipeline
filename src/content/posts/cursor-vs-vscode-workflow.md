@@ -3,7 +3,7 @@ title: "AI 코딩 에디터 비교: Cursor vs VS Code 작업 흐름 정리"
 description: AI 네이티브 편집 흐름을 강조하는 Cursor와 확장 생태계가 강점인 Visual Studio Code의 구조적 차이를 정리합니다.
 slug: cursor-vs-vscode-workflow
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-28
 category: ai-tools
 tags:
   - AI 코딩
@@ -16,7 +16,7 @@ sources:
 links:
   - cursor-pro
   - vscode-official
-status: approved
+status: published
 disclosure_mode: auto
 ---
 

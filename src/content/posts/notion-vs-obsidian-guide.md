@@ -3,7 +3,7 @@ title: "AI 노트·지식관리 툴 비교: Notion vs Obsidian 선택 기준"
 description: 클라우드 협업형 Notion과 로컬 마크다운 기반 Obsidian의 저장 방식, 확장성, AI·요금제 구조를 공식 문서 기준으로 비교합니다.
 slug: notion-vs-obsidian-guide
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-28
 category: productivity
 tags:
   - AI 노트
@@ -16,7 +16,7 @@ sources:
 links:
   - notion-plus
   - obsidian-sync
-status: approved
+status: published
 disclosure_mode: auto
 ---
 

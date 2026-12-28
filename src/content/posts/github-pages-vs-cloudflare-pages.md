@@ -3,7 +3,7 @@ title: "무료 정적 사이트 배포 비교: GitHub Pages vs Cloudflare Pages"
 description: Git 저장소와 바로 연동되는 무료 정적 호스팅 GitHub Pages와 글로벌 CDN·프리뷰 기능을 제공하는 Cloudflare Pages의 차이를 정리합니다.
 slug: github-pages-vs-cloudflare-pages
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-28
 category: workflow
 tags:
   - 정적 사이트
@@ -16,7 +16,7 @@ sources:
 links:
   - github-pages-official
   - cloudflare-pages-official
-status: approved
+status: published
 disclosure_mode: auto
 ---
 

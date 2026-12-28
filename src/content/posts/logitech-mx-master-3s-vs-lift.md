@@ -3,7 +3,7 @@ title: "업무용 무선 마우스 비교: Logitech MX Master 3S vs Lift 버티�
 description: 가로 휠·다중 기기 전환에 강한 플래그십 MX Master 3S와 손목 각도를 줄이는 버티컬형 Logitech Lift의 그립·용도 차이를 정리합니다.
 slug: logitech-mx-master-3s-vs-lift
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-28
 category: desk-gear
 tags:
   - 무선 마우스
@@ -15,7 +15,7 @@ sources:
 links:
   - logitech-mx-master-3s
   - logitech-lift
-status: approved
+status: published
 disclosure_mode: auto
 ---
 

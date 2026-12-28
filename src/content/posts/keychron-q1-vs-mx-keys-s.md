@@ -3,7 +3,7 @@ title: "재택·사무용 무선 키보드 비교: Keychron Q1 vs Logitech MX Ke
 description: 커스터마이징 중심의 기계식 키보드 Keychron Q1 시리즈와 저소음·멀티페어링 중심의 Logitech MX Keys S를 공식 사양 기준으로 비교합니다.
 slug: keychron-q1-vs-mx-keys-s
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-28
 category: desk-gear
 tags:
   - 데스크 셋업
@@ -16,7 +16,7 @@ sources:
 links:
   - keychron-q1
   - logitech-mx-keys
-status: approved
+status: published
 disclosure_mode: auto
 ---
 

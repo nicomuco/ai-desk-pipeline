@@ -3,7 +3,7 @@ title: "Make 업무 자동화 입문 가이드: 비개발자 첫 시나리오 �
 description: 무료 플랜 한도(월 1,000 크레딧·활성 시나리오 2개) 안에서 Make의 트리거·액션·라우터·필터를 활용해 첫 자동화를 설계하는 기준을 정리합니다.
 slug: make-automation-starter-guide
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-28
 category: workflow
 tags:
   - Make 사용법
@@ -16,7 +16,7 @@ sources:
 links:
   - make-official
   - notion-plus
-status: approved
+status: published
 disclosure_mode: auto
 ---
 

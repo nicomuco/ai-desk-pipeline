@@ -1,6 +1,6 @@
 topics:
   - id: topic-20261225-001
-    status: approved
+    status: published
     title: "AI 노트·지식관리 툴 비교: Notion vs Obsidian 선택 기준"
     category: productivity
     keywords:
@@ -19,7 +19,7 @@ topics:
     slug: notion-vs-obsidian-guide
     created_at: 2026-12-25T15:30:00+09:00
   - id: topic-20261225-002
-    status: approved
+    status: published
     title: "AI 코딩 에디터 비교: Cursor vs VS Code 작업 흐름 정리"
     category: ai-tools
     keywords:
@@ -38,7 +38,7 @@ topics:
     slug: cursor-vs-vscode-workflow
     created_at: 2026-12-25T15:35:00+09:00
   - id: topic-20261225-003
-    status: approved
+    status: published
     title: "재택·사무용 무선 키보드 비교: Keychron Q1 vs Logitech MX Keys S"
     category: desk-gear
     keywords:
@@ -57,7 +57,7 @@ topics:
     slug: keychron-q1-vs-mx-keys-s
     created_at: 2026-12-25T15:40:00+09:00
   - id: topic-20261225-004
-    status: approved
+    status: published
     title: "업무 자동화 툴 비교: n8n vs Zapier vs Make 선택 기준"
     category: workflow
     keywords:
@@ -78,7 +78,7 @@ topics:
     slug: n8n-vs-zapier-vs-make
     created_at: 2026-12-25T22:36:00+09:00
   - id: topic-20261225-005
-    status: approved
+    status: published
     title: "무료 정적 사이트 배포 비교: GitHub Pages vs Cloudflare Pages"
     category: workflow
     keywords:
@@ -97,7 +97,7 @@ topics:
     slug: github-pages-vs-cloudflare-pages
     created_at: 2026-12-25T22:36:00+09:00
   - id: topic-20261225-006
-    status: approved
+    status: published
     title: "업무용 무선 마우스 비교: Logitech MX Master 3S vs Lift 버티컬"
     category: desk-gear
     keywords:
@@ -115,7 +115,7 @@ topics:
     slug: logitech-mx-master-3s-vs-lift
     created_at: 2026-12-25T22:52:00+09:00
   - id: topic-20261225-007
-    status: approved
+    status: published
     title: "노트북용 USB-C 멀티허브 비교: Anker 8-in-1 vs 코드웨이 12-in-1"
     category: desk-gear
     keywords:
@@ -134,7 +134,7 @@ topics:
     slug: anker-8in1-vs-codeway-12in1-hub
     created_at: 2026-12-25T22:52:00+09:00
   - id: topic-20261225-008
-    status: approved
+    status: published
     title: "Make 업무 자동화 입문 가이드: 비개발자 첫 시나리오 설계 5단계"
     category: workflow
     keywords:
@@ -153,7 +153,7 @@ topics:
     slug: make-automation-starter-guide
     created_at: 2026-12-25T23:40:00+09:00
   - id: topic-20261225-009
-    status: approved
+    status: published
     title: "재택근무 데스크 셋업 체크리스트: 키보드·마우스·USB-C 허브 조합 기준"
     category: desk-gear
     keywords:

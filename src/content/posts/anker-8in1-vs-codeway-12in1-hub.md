@@ -3,7 +3,7 @@ title: "노트북용 USB-C 멀티허브 비교: Anker 8-in-1 vs 코드웨이 12-
 description: 휴대성과 듀얼 디스플레이 출력 균형의 Anker Nano 8-in-1과 포트 확장 수가 많은 코드웨이 12-in-1 멀티허브를 비교합니다.
 slug: anker-8in1-vs-codeway-12in1-hub
 pubDate: 2026-12-25
-updatedDate: 2026-12-25
+updatedDate: 2026-12-28
 category: desk-gear
 tags:
   - USB-C 허브
@@ -16,7 +16,7 @@ sources:
 links:
   - anker-usbc-hub
   - codeway-usbc-hub
-status: approved
+status: published
 disclosure_mode: auto
 ---
 
